@@ -1,42 +1,45 @@
 # Bill of Materials
 
-Rule: print everything that can be printed, buy only what can't. Prices are rough AliExpress/Amazon figures in EUR (Dec 2026); check before ordering.
+Rule: print everything that can be printed, buy only what can't.
 
 ## Buy
 
-| Qty | Part | Why it can't be printed | ≈ € |
-|---|---|---|---|
-| 1 | **Raspberry Pi Pico 2 W** (get the **WH** version with headers if you prefer not to solder them) | Brain: USB MIDI + Bluetooth audio, see [ADR 0001](docs/adr/0001-pico-2-w-single-board.md) | 8 |
-| 29 (+6 spare) | **MX-compatible mechanical switches**, linear (e.g. Gateron/Outemu Red, 3-pin or 5-pin) | 25 Keys + 4 Buttons, see [ADR 0002](docs/adr/0002-mx-switches-for-keys.md) | 10 |
-| 29 | **1N4148 diodes** (a pack of 100) | Key matrix, stops ghost notes | 2 |
-| 8 | **FSR402** force-sensing resistors (round 12.7 mm) | Pad Velocity | 35 |
-| 8 | **10 kΩ resistors** | FSR voltage dividers | 1 |
-| 8 | **B10K linear pots, M7 threaded bushing, 6 mm D shaft** (e.g. WH148 or RV16, ~15 mm shaft) | Knobs | 6 |
-| 1 | **40 mm round speaker, 8 Ω, 2–3 W** (frame ≤ 40 mm, ≤ 15 mm deep) | Built-in Speaker. Use 8 Ω, not 4 Ω: a 4 Ω speaker draws enough current to reset the Pico on laptop USB | 2 |
-| 1 | **MAX98357A I2S amplifier board** | The Amp: turns the Pico's digital audio into speaker power | 4 |
-| 1 | **CD74HC4067 16-channel analog mux breakout** | Pico has only 3 analog inputs; this gives 16 | 2 |
-| 1 | **KY-023 thumb joystick module** | Joystick | 1 |
-| 4 | **M3 × 8 mm screws**, self-tapping or machine | Top to Base | 1 |
-| 4 | **M2 × 6 mm self-tapping screws** | Joystick module | 1 |
-| 1 | **Hookup wire**, 26 AWG, several colours (+ solid-core for the matrix if you like) | Wiring | 5 |
-| 1 | **Small perfboard** (~5 × 7 cm) | Mux, resistors, Pico | 2 |
-| 1 | **Micro-USB data cable** (you probably have one) | Power + MIDI | — |
-| | | **Total** | **≈ 81** |
+Links are amazon.de listings that deliver to Croatia, checked on 4 Dec 2026. Prices are per order (most are multi-packs, so you get spares) and don't include shipping: orders Amazon ships itself are free over €49. The AliExpress column is the cheaper option, delivered to Croatia in 1–3 weeks, and most of those listings ship free. On a listing with options, pick the one named in the link. Taking the cheaper of the two for each part comes to €70.56.
+
+| Need | Part | Why it can't be printed | amazon.de order | AliExpress (cheaper) |
+|---|---|---|---|---|
+| 1 | **Raspberry Pi Pico 2 W** | Brain: USB MIDI + Bluetooth audio, see [ADR 0001](docs/adr/0001-pico-2-w-single-board.md) | [1 board, no headers, €14.38](https://www.amazon.de/dp/B0DNZKYGWP) · [with headers, €23.63](https://www.amazon.de/dp/B0DP431VXF) | Amazon is cheaper |
+| 29 | **MX-compatible mechanical switches**, linear, 3-pin | 25 Keys + 4 Buttons, see [ADR 0002](docs/adr/0002-mx-switches-for-keys.md) | [50 pcs, €9.44](https://www.amazon.de/dp/B0H6Q4XTZJ) | [30 Outemu Linear Red, €7.39](https://www.aliexpress.com/item/1005008431132461.html) |
+| 29 | **1N4148 diodes** | Key matrix, stops ghost notes | [100 pcs, €5.24](https://www.amazon.de/dp/B07YZ8G7TG) | [100 pcs, €0.96](https://www.aliexpress.com/item/1005002339916163.html) |
+| 8 | **FSR402** force-sensing resistors (round 12.7 mm) | Pad Velocity | [3 pcs, €6.89, **order 3**](https://www.amazon.de/dp/B0HK8Q8MQN): €20.67, +€13.30 shipping, arrives January. Faster from Amazon: [1 pc, €8.10](https://www.amazon.de/dp/B074QNZDPX) | [10 pcs, €16.95](https://www.aliexpress.com/item/1005009392826205.html) |
+| 8 | **10 kΩ resistors** | FSR voltage dividers | [100 pcs, €6.68](https://www.amazon.de/dp/B0G8FG4GJ4) | [100 pcs, pick 10K, €0.62](https://www.aliexpress.com/item/1005002489867848.html) |
+| 8 | **B10K linear pots, M7 threaded bushing, 6 mm knurled shaft** (WH148, ~15 mm shaft) | Knobs. Must be the 15 mm shaft (L15): the printed Knob Cap grips its 7 mm knurled tip. Tune `shaft_d` if loose | [10 pcs with nuts, €8.39](https://www.amazon.de/dp/B07ZHZ7DYN) | [10 pcs, pick 10K Ohm, €3.76](https://www.aliexpress.com/item/1005006997612306.html) |
+| 1 | **40 mm round speaker, 8 Ω, 2–3 W** (frame ≤ 40 mm, ≤ 15 mm deep) | Built-in Speaker. Use 8 Ω, not 4 Ω: a 4 Ω speaker draws enough current to reset the Pico on laptop USB | [2 pcs, 5 mm deep, €9.65](https://www.amazon.de/dp/B0D59V1RZF) | [5 pcs, €5.18](https://www.aliexpress.com/item/1005010551714563.html), check the depth |
+| 1 | **MAX98357A I2S amplifier board** | The Amp: turns the Pico's digital audio into speaker power | [2 pcs, €7.76](https://www.amazon.de/dp/B0FQBPG32X) | [1 board, €3.54](https://www.aliexpress.com/item/1005005383121121.html) |
+| 1 | **CD74HC4067 16-channel analog mux breakout** | Pico has only 3 analog inputs; this gives 16 | [5 pcs, €6.29](https://www.amazon.de/dp/B07PPKRVGW) | [1 board, €1.95](https://www.aliexpress.com/item/1005012299591030.html) |
+| 1 | **KY-023 thumb joystick module** | Joystick | [5 pcs, €8.39](https://www.amazon.de/dp/B077Z8QN3S) | [1 pc, €0.51](https://www.aliexpress.com/item/1005009009852719.html) |
+| 4 + 4 | **M3 × 8 mm and M2 × 6 mm self-tapping screws** | Top to Base; Joystick module | [1080-piece M2/M2.5/M3 set, €7.34](https://www.amazon.de/dp/B0CWSST7RH) | Amazon is cheaper |
+| ~10 m | **Hookup wire**, 26 AWG, several colours | Wiring | [6 colours × 6 m, €11.55](https://www.amazon.de/dp/B0C9MB4DTY) | [pick 26 AWG, 6 × 3 m, €4.75](https://www.aliexpress.com/item/1005010394567962.html) |
+| 1 | **Small perfboard** (~5 × 7 cm) | Mux, resistors, Pico | [kit, €7.30](https://www.amazon.de/dp/B08JCJ4QP7) | [10 boards, €3.23](https://www.aliexpress.com/item/1005010157178337.html) |
+| 1 | **Micro-USB data cable** (you probably have one) | Power + MIDI | — | — |
+| | | **Total** | **€123.08** + shipping | **€70.56** taking the cheaper of each |
 
 ### Optional
 
-| Qty | Part | When | ≈ € |
+| Qty | Part | When | amazon.de order |
 |---|---|---|---|
-| 1 | **PCM5102A I2S DAC module with 3.5 mm jack** | Line Out for headphones or a bigger amplifier. Shares the Amp's three audio pins | 4 |
-| 1 | Velostat sheet + copper tape | Cheaper DIY replacement for the 8 FSRs, less consistent | 8 |
+| 1 | **PCM5102A I2S DAC module with 3.5 mm jack** | Line Out for headphones or a bigger amplifier. Shares the Amp's three audio pins | [3 pcs, €10.39](https://www.amazon.de/dp/B0F7LL4S8Z) · [AliExpress, 1 pc, €3.99](https://www.aliexpress.com/item/1005010706776515.html) |
+| 1 | Velostat sheet + copper tape | Cheaper DIY replacement for the 8 FSRs, less consistent | — |
+| 1 kg | **TPU 95A filament** | For the Pad Sheet, if you don't have TPU yet | [SUNLU, €21.00](https://www.amazon.de/dp/B0BXNWK6NS) |
 
 ### Filament
 
 | Material | For | ≈ amount |
 |---|---|---|
-| PLA or PETG, main colour | Top, Base, Knob Caps, Button Caps | 450 g |
-| PLA/PETG white + black | Key Caps | 60 g |
-| **TPU 95A** | Pad Sheet (+ optional feet). The P1S prints TPU from an external spool, **not through the AMS** | 40 g |
+| PLA or PETG, light grey | Top, Base | 320 g |
+| PLA/PETG blue, green, white, orange | Knob Caps, two of each (one AMS load) | 20 g |
+| PLA/PETG white + dark grey | Key Caps (white keys white, black keys and Button Caps dark grey) | 50 g |
+| **TPU 95A**, black | Pad Sheet (+ optional feet). The P1S prints TPU from an external spool, **not through the AMS** | 40 g |
 
 ### Tools you need
 Soldering iron + solder, wire stripper, flush cutters, multimeter, small screwdriver.
@@ -48,10 +51,10 @@ Every STL is in `cad/out/` (rebuild with `cad/build.sh`). Bambu Studio, 0.4 mm n
 | Qty | Part | File | Material | Orientation / notes |
 |---|---|---|---|---|
 | 1 | **Fit Test** (print first) | `fit-test.stl` | same as Top | Flat. Check one Switch clips in firmly and a Pot fits. Adjust `mx_hole` / `knob_hole` in SolidCraft if not |
-| 1 | **Top** | `top.stl` | PLA/PETG | **Upside down** (top surface on the bed, textured PEI looks great). No supports. 3 walls, 15 % infill. ~250 × 192 mm, uses nearly the whole bed width |
+| 1 | **Top** | `top.stl` | PLA/PETG | **Upside down** (top surface on the bed, textured PEI looks great). No supports. 3 walls, 15 % infill. ~250 × 124 mm, uses nearly the whole bed width |
 | 1 | **Base** | `base.stl` | PLA/PETG | Flat, posts up. No supports |
 | 1 | **Pad Sheet** | `pad-sheet.stl` | TPU 95A | Web on the bed, pads up. Slow (~3 mm³/s) |
 | 15 | **Key Cap White** | `key-cap-white.stl` | white | **Flip so the top face is on the bed**, stem up. 0.12 mm layers make the cross socket fit better |
 | 10 | **Key Cap Black** | `key-cap-black.stl` | black | Same as white |
-| 4 | **Button Cap** | `button-cap.stl` | any | Same as Key Caps |
-| 8 | **Knob Cap** | `knob-cap.stl` | any | Flip so the top (with pointer groove) is on the bed |
+| 4 | **Button Cap** | `button-cap.stl` | dark grey | Same as Key Caps |
+| 8 | **Knob Cap** | `knob-cap.stl` | 2 each blue, green, white, orange | Flip so the top (with pointer groove) is on the bed |

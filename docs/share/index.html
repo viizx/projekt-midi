@@ -81,6 +81,14 @@ ul.plain li{margin-bottom:8px}
 .cad{display:grid;gap:24px;align-items:center}
 @media(min-width:900px){.cad{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
 .cad img{width:100%;height:auto;display:block}
+.build{display:grid;gap:28px 24px;margin-top:28px}
+@media(min-width:760px){.build{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.build figure{margin:0}
+.build img{width:100%;height:auto;display:block;border-radius:10px;margin-bottom:12px}
+.build h3::before{content:attr(data-n);display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:var(--body);color:#fff;font-size:15px}
+.build p{color:var(--mute);margin:0}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:14px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}.stack td.wide{display:block;text-align:left}.stack td.wide::before{display:none}}
@@ -93,21 +101,21 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
   <div class="wrap first">
     <div>
       <h1>PROJEKT-MIDI</h1>
-      <p class="lede">A 3D-printed mini synth inspired by AKAI's mini keyboards. It plays its own sounds through a built-in speaker or a Bluetooth speaker, and sends USB MIDI to a computer at the same time.</p>
+      <p class="lede">A 3D-printed mini synth styled after the Teenage Engineering OP-1: a thin light-grey slab with a row of pads, a row of colourful knobs and no screen. It plays its own sounds through a built-in speaker or a Bluetooth speaker, and sends USB MIDI to a computer at the same time.</p>
       <div class="stats">
         <div><b>25</b><span>keys, ±3 octaves</span></div>
         <div><b>8</b><span>pads with velocity</span></div>
         <div><b>8</b><span>knobs shaping the sound</span></div>
-        <div><b>≈ €81</b><span>in bought parts</span></div>
+        <div><b>≈ €71</b><span>in parts (€123 from amazon.de only)</span></div>
       </div>
       <p class="status">Status: designed, not built yet. Printer: Bambu Lab P1S. CAD: SolidCraft.</p>
     </div>
-    <div class="fig" role="img" aria-label="Top view of the instrument drawn to scale: 25 keys along the front, joystick and four buttons at back left, eight coral pads in the middle, a speaker grille behind the pads, eight knobs at back right."><svg id="layout"></svg></div>
+    <div class="fig" role="img" aria-label="Top view of the instrument drawn to scale on a light-grey case: 25 keys along the front; four dark buttons and eight dark pads in one row behind them; a round speaker grille, the blue joystick and eight knobs in blue, green, white and orange along the back."><svg id="layout"></svg></div>
   </div>
 </header>
 
 <nav><div class="wrap">
-  <a href="#how">How it works</a><a href="#roadmap">Roadmap</a><a href="#buy">What to buy</a><a href="#print">What to print</a><a href="#decisions">Decisions</a><a href="#wiring">Wiring</a><a href="#cad">CAD model</a>
+  <a href="#how">How it works</a><a href="#roadmap">Roadmap</a><a href="#buy">What to buy</a><a href="#print">What to print</a><a href="#assemble">Assemble</a><a href="#decisions">Decisions</a><a href="#wiring">Wiring</a><a href="#cad">CAD model</a>
 </div></nav>
 
 <section class="band" id="how"><div class="wrap">
@@ -119,7 +127,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
     <div class="node brain"><b>Pico 2 W</b><span>Scans the controls, runs an 8-voice synth plus an 8-sound drum kit</span></div>
     <div class="arrow" aria-hidden="true">→</div>
     <div class="outs">
-      <div class="node"><b>Built-in speaker</b><span>40 mm, behind the pads. Plays with no delay, straight out of the box</span></div>
+      <div class="node"><b>Built-in speaker</b><span>40 mm, under the round grille at back left. Plays with no delay, straight out of the box</span></div>
       <div class="node"><b>Bluetooth speaker</b><span>For a bigger sound. Press Pair; the built-in speaker goes quiet while it's connected</span></div>
       <div class="node"><b>Computer over USB</b><span>Shows up as a MIDI device in any DAW. Also powers the instrument</span></div>
     </div>
@@ -140,29 +148,66 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
     <li class="now"><h3>Prove the board <span class="tag">first</span></h3><p>Pico 2 W on a breadboard: play the Bluetooth example to a speaker, check the computer sees a MIDI device, and hear the built-in speaker through its amp.</p></li>
     <li><h3>Fit test</h3><p>A 15-minute test piece checks that a switch clips in and a knob fits. Tune the hole sizes in SolidCraft if needed.</p></li>
     <li><h3>Print all parts</h3><p>The enclosure top takes almost the whole 256 mm bed. The pad sheet is TPU, so it's printed from an external spool rather than the AMS.</p></li>
-    <li><h3>Assemble and wire</h3><p>Hand-wired: a diode matrix for the switches and one 16-channel mux for the pads and knobs.</p></li>
+    <li><h3>Assemble and wire</h3><p>Four layers held by four screws, see <a href="#assemble">Assemble</a>. Hand-wired: a diode matrix for the switches and one 16-channel mux for the pads and knobs.</p></li>
     <li><h3>Tune</h3><p>Pad sensitivity, knob smoothing and joystick dead zone are constants at the top of the firmware.</p></li>
   </ol>
 </div></section>
 
 <section class="band" id="buy"><div class="wrap">
-  <h2>Buy only what can't be printed: about €81</h2>
+  <h2>Buy only what can't be printed: about €71 mixing AliExpress and Amazon, €123 on amazon.de alone</h2>
   <div class="scroll"><table class="stack">
-    <thead><tr><th>Qty</th><th>Part</th><th>What it does</th><th class="n">≈ €</th></tr></thead>
+    <thead><tr><th>Need</th><th>Part</th><th>What it does</th><th>amazon.de</th><th class="n">Amazon €</th><th>AliExpress</th><th class="n">AliExpress €</th></tr></thead>
     <tbody id="buyRows"></tbody>
   </table></div>
-  <p style="margin-top:14px;color:var(--mute)">Optional: a PCM5102A I2S DAC module with 3.5 mm jack (≈ €4) for a headphone or line output. A velostat sheet can replace the FSRs for less money but less consistency. Prices are rough online figures from Dec 2026.</p>
+  <p style="margin-top:14px;color:var(--mute)">Most listings are multi-packs, so there are spares left over. Item prices are from 4 Dec 2026 and don't include shipping: orders Amazon ships itself are free over €49, but the FSR seller charges €13.30 and delivers in January. For faster FSRs, <a href="https://www.amazon.de/dp/B074QNZDPX">this one ships from Amazon</a> (€8.10 each, so €64.80 for 8). AliExpress prices are for delivery to Croatia, take 1–3 weeks, and most of these listings ship free; on a listing with options, pick the one named in the table. The Pico 2 W and the screws are cheaper on Amazon.</p>
+  <p style="color:var(--mute)">Optional: <a href="https://www.amazon.de/dp/B0F7LL4S8Z">PCM5102A DAC, 3 pcs, €10.39</a> (or <a href="https://www.aliexpress.com/item/1005010706776515.html">1 pc on AliExpress, €3.99</a>) for a headphone or line output; <a href="https://www.amazon.de/dp/B0BXNWK6NS">SUNLU TPU 95A, 1 kg, €21.00</a> for the pad sheet; <a href="https://www.amazon.de/dp/B0DP431VXF">Pico 2 W with pre-soldered headers, €23.63</a> instead of soldering pins yourself.</p>
 </div></section>
 
 <section class="band" id="print" style="background:var(--panel)"><div class="wrap">
-  <h2>Everything else is printed: 8 parts, about 550 g of filament</h2>
+  <h2>Everything else is printed: 8 parts, about 430 g of filament</h2>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Qty</th><th>Part</th><th>Material</th><th>How to print</th></tr></thead>
     <tbody id="printRows"></tbody>
   </table></div>
 </div></section>
 
-<section class="band" id="decisions"><div class="wrap">
+<section class="band" id="assemble"><div class="wrap">
+  <div class="cad">
+    <img src="exploded.jpg" alt="Exploded view: the Base with the Pico, perfboard, mux, amp and eight FSR posts at the bottom, then the FSRs, the TPU pad sheet, the see-through top with pots, speaker and joystick under it, the 29 switches above it, and the key, button and knob caps on top. Four screws sit under the base corners." width="960" height="1200">
+    <div>
+      <h2>Assembly: four layers and four screws</h2>
+      <p>From the bottom up: the base carries the electronics and the FSR posts. The soft pad sheet rests on the FSRs. The top holds every switch and pot, the speaker and the joystick. The printed caps press on last. Four screws from below hold it all together, so it opens again for repairs.</p>
+      <p>No glue except for the speaker, and nothing needs supports to print.</p>
+      <div class="key"><span><i style="background:#7a1f27"></i>Switches</span><span><i style="background:#c9a227"></i>FSRs</span><span><i style="background:#8a8f99"></i>Pots</span><span><i style="background:#2f855a"></i>Pico 2 W</span><span><i style="background:#6b46c1"></i>Mux and amp</span><span><i style="background:#b7894a"></i>Perfboard</span><span><i style="background:#4a90d9"></i>10 kΩ resistors</span><span><i style="background:#2b6cb0"></i>Joystick</span></div>
+      <p style="margin-top:14px;font-size:14px">Bought parts are modelled at their datasheet size; wires aren't drawn.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:36px">Checked for fit</h3>
+  <div class="cad">
+    <img src="section.jpg" alt="Cut-away side view along the row of buttons and pads: four switches clipped into the top with button caps on their stems, the perfboard and mux below them, eight pads resting on FSR posts, the row of knobs behind, and the USB plug through the right wall." width="1150" height="400" loading="lazy">
+    <div>
+      <p>The bought parts are modelled at datasheet size: the Pico 2 W from Raspberry Pi's drawing, the pots from the KLS WH148 drawing, the switches from Cherry's MX figures. SolidCraft's interference check then runs on the whole assembly, with the keys up and with every key held down. Nothing collides.</p>
+      <p>The check caught two problems, both fixed: the knob caps sat on the pot nuts (only the last 7 mm of the shaft is knurled), and the joystick hit the underside of the top. The OP-1-style redesign passed the check unchanged. The tightest gaps are 0.37 mm between neighbouring switches and 0.65 mm between the USB plug and the base.</p>
+      <p style="font-size:14px">Not verified: the joystick, because there is no drawing for the KY-023 and seller heights vary from 26 to 32 mm, so measure yours. The thin case takes a gimbal frame up to 13 mm tall. Wiring and solder joints aren't modelled either.</p>
+    </div>
+  </div>
+  <div class="build">
+    <figure><img src="assembly-step-1-base.jpg" alt="The Base with a row of eight round posts topped by yellow FSR discs, the green Pico at the right edge, the brown perfboard with the purple mux and blue resistors at front left, and the small purple amp at the back in the middle." width="980" height="660" loading="lazy">
+      <h3 data-n="1">Electronics on the base</h3>
+      <p>Stick the Pico down with 2 mm double-sided foam tape (thinner and the USB plug hits the base), its USB port just inside the slot in the right wall. The perfboard with the mux and the eight 10 kΩ resistors goes at front left, under the buttons and the lowest keys, and the amp at the back in the middle, under where the knobs go, which leaves room for a speaker up to 15 mm deep. Put one FSR on each round post with a small piece of tape.</p></figure>
+    <figure><img src="assembly-step-2-pad-sheet.jpg" alt="The black TPU pad sheet laid over the row of posts, each of its eight pads resting on an FSR." width="980" height="660" loading="lazy">
+      <h3 data-n="2">Pad sheet on the FSRs</h3>
+      <p>Lay the TPU pad sheet over the posts so each pad sits on its FSR. Nothing holds it yet: closing the top clamps its edges.</p></figure>
+    <figure><img src="assembly-step-3-top-underside.jpg" alt="The Top seen from below: red switch bodies along the front, the eight pad openings in a row, eight round pot bodies along the back, the round speaker and the blue joystick board in the back-left corner." width="980" height="660" loading="lazy">
+      <h3 data-n="3">Parts into the top, then wire</h3>
+      <p>Clip the 29 switches in from the top face. Turn the top over: snap the small locating tab off each pot, push the 8 pots through from below with the terminals facing the front, toward the pads, and tighten their nuts on top, hot-glue the speaker into its ring under the grille, cone toward the grille, and screw the joystick to its four posts with M2 screws. Then solder the switch matrix and wire everything to the Pico as in <a href="#wiring">Wiring</a>, leaving about 10 cm of slack so the top can lie open next to the base.</p></figure>
+    <figure><img src="assembly-step-4-assembled.jpg" alt="The finished instrument: a light-grey slab with white and dark keys, four dark buttons and eight dark pads in one row, a round speaker grille, a blue joystick and eight knobs in blue, green, white and orange." width="980" height="660" loading="lazy">
+      <h3 data-n="4">Close and put the caps on</h3>
+      <p>Fold the top onto the base so the pads come up through their holes, and fix it with four M3 × 8 screws from below. Press on the key, button and knob caps. Turn each pot fully left before its knob cap goes on, with the pointer at about 7 o'clock.</p></figure>
+  </div>
+</div></section>
+
+<section class="band" id="decisions" style="background:var(--panel)"><div class="wrap">
   <h2>Two choices shape the build</h2>
   <div class="cards">
     <div class="card">
@@ -179,13 +224,13 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
   <h3 style="margin-top:28px">Known limits</h3>
   <ul class="plain">
     <li><b>Bluetooth delay.</b> All Bluetooth speakers lag about 100–250 ms. That's fine for drums and listening, but you'll notice it when playing live, so the built-in speaker is the default.</li>
-    <li><b>Small speaker, small bass.</b> A 40 mm speaker in a 30 mm-thick case is for practice. Bluetooth gives the bigger sound.</li>
+    <li><b>Small speaker, small bass.</b> A 40 mm speaker in a 22 mm-thick case is for practice. Bluetooth gives the bigger sound.</li>
     <li><b>Keys play at one fixed loudness.</b> See the switch decision above.</li>
     <li><b>Untested on hardware.</b> The firmware hasn't been compiled or run on a Pico yet. The synth engine has been checked on a laptop.</li>
   </ul>
 </div></section>
 
-<section class="band" id="wiring" style="background:var(--panel)"><div class="wrap two">
+<section class="band" id="wiring"><div class="wrap two">
   <div>
     <h2>Wiring fits on 22 pins</h2>
     <p>The switches share a 5 × 6 matrix with one diode each, stripe toward the row. The pads and knobs share one 16-channel analog mux: channels 0–7 are the pads, 8–15 the knobs.</p>
@@ -197,46 +242,50 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
   </table></div>
 </div></section>
 
-<section class="band" id="cad"><div class="wrap cad">
-  <img src="render.png" alt="3D render of the enclosure: slate body, eight coral pads, key and knob holes, with a white key cap, black key cap, button cap, knob cap and fit-test piece beside it." width="1160" height="940">
+<section class="band" id="cad" style="background:var(--panel)"><div class="wrap cad">
+  <img src="render.png" alt="3D render of the enclosure: a thin rounded slab with key, button, pad and knob holes, a round speaker grille and the joystick opening, with a white key cap, black key cap, button cap, knob cap and fit-test piece beside it." width="860" height="440">
   <div>
     <h2>A parametric model you can resize</h2>
     <p>The enclosure is a SolidCraft script in which every size is a named parameter: key spacing, wall thickness, hole sizes. Change one and the whole model and all 8 STLs rebuild.</p>
-    <p>It is 250 × 192 × 32 mm. Keys sit 16 mm apart, the closest the switches allow, which is why the enclosure just fits the printer bed.</p>
+    <p>It is 250 × 124 mm and 22.5 mm thick. Keys sit 16 mm apart, the closest the switches allow, which is why the enclosure just fits the printer bed.</p>
     <p>Repo layout: <code>cad/</code> holds the model, <code>firmware/</code> the Arduino sketch and sound engine, and <code>BOM.md</code>, <code>README.md</code> and <code>GLOSSARY.md</code> the details.</p>
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap">PROJEKT-MIDI build plan, December 2026. A hobby project and an original design that is only inspired by AKAI's layout.</div></footer>
+<footer class="band"><div class="wrap">PROJEKT-MIDI build plan, December 2026. A hobby project and an original design that is only styled after the OP-1's look.</div></footer>
 
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// [need, part, what it does, amazon.de ASIN, amazon order, €, AliExpress item id or '' if Amazon is cheaper, AliExpress order, €]
 const buy=[
- ['1','Raspberry Pi Pico 2 W','The brain: USB MIDI, Bluetooth audio and the synth','8'],
- ['29','MX-style linear switches (+6 spare)','25 keys and 4 buttons','10'],
- ['29','1N4148 diodes','Stop ghost notes in the key matrix','2'],
- ['8','FSR402 force sensors','Measure how hard each pad is hit','35'],
- ['8','10 kΩ resistors','Pair with the FSRs','1'],
- ['8','B10K pots, M7 bushing, 6 mm D shaft','Under the knobs','6'],
- ['1','40 mm speaker, 8 Ω, 2–3 W','The built-in speaker','2'],
- ['1','MAX98357A amplifier board','Drives the speaker from the Pico','4'],
- ['1','CD74HC4067 16-channel mux','16 analog inputs from one pin','2'],
- ['1','KY-023 thumb joystick','Pitch bend and modulation','1'],
- ['8','M3 and M2 screws','Top to base; joystick mount','2'],
- ['—','Hookup wire, small perfboard','Wiring','8'],
+ ['1','Raspberry Pi Pico 2 W','The brain: USB MIDI, Bluetooth audio and the synth','B0DNZKYGWP','1 board, no headers',14.38,'','',0],
+ ['29','MX-style linear switches','25 keys and 4 buttons','B0H6Q4XTZJ','50 switches',9.44,'1005008431132461','30 Outemu Linear Red',7.39],
+ ['29','1N4148 diodes','Stop ghost notes in the key matrix','B07YZ8G7TG','100 diodes',5.24,'1005002339916163','100 diodes',0.96],
+ ['8','FSR402 force sensors','Measure how hard each pad is hit','B0HK8Q8MQN','3 packs of 3',20.67,'1005009392826205','10 sensors',16.95],
+ ['8','10 kΩ resistors','Pair with the FSRs','B0G8FG4GJ4','100 resistors',6.68,'1005002489867848','100, pick 10K',0.62],
+ ['8','B10K pots, M7 bushing, 6 mm knurled shaft','Under the knobs; printed caps press on','B07ZHZ7DYN','10 pots with nuts',8.39,'1005006997612306','10, pick 10K Ohm',3.76],
+ ['1','40 mm speaker, 8 Ω, 2 W','The built-in speaker','B0D59V1RZF','2 speakers',9.65,'1005010551714563','5 speakers',5.18],
+ ['1','MAX98357A amplifier board','Drives the speaker from the Pico','B0FQBPG32X','2 boards',7.76,'1005005383121121','1 board',3.54],
+ ['1','CD74HC4067 16-channel mux','16 analog inputs from one pin','B07PPKRVGW','5 boards',6.29,'1005012299591030','1 board',1.95],
+ ['1','KY-023 thumb joystick','Pitch bend and modulation','B077Z8QN3S','5 joysticks',8.39,'1005009009852719','1 joystick',0.51],
+ ['8','M2 and M3 self-tapping screws','Top to base; joystick mount','B0CWSST7RH','1080-piece set',7.34,'','',0],
+ ['~10 m','26 AWG silicone wire','Wiring','B0C9MB4DTY','6 colours × 6 m',11.55,'1005010394567962','pick 26 AWG, 6 × 3 m',4.75],
+ ['1','Perfboard','Holds the mux and resistors','B08JCJ4QP7','5 × 7 cm kit',7.30,'1005010157178337','10 boards, 5 × 7 cm',3.23],
 ];
-const total=buy.reduce((a,r)=>a+(+r[3]||0),0);
-document.getElementById('buyRows').innerHTML=buy.map(r=>`<tr><td class="q">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td class="n">${esc(r[3])}</td></tr>`).join('')+`<tr class="total"><td></td><td>Total</td><td></td><td class="n">≈ ${total}</td></tr>`;
+const eur=n=>'€'+n.toFixed(2);
+const total=buy.reduce((a,r)=>a+r[5],0);
+const mix=buy.reduce((a,r)=>a+(r[6]?r[8]:r[5]),0);
+document.getElementById('buyRows').innerHTML=buy.map(r=>`<tr><td class="q">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td><a href="https://www.amazon.de/dp/${esc(r[3])}">${esc(r[4])}</a></td><td class="n">${eur(r[5])}</td><td>${r[6]?`<a href="https://www.aliexpress.com/item/${esc(r[6])}.html">${esc(r[7])}</a>`:'Amazon is cheaper'}</td><td class="n">${r[6]?eur(r[8]):''}</td></tr>`).join('')+`<tr class="total"><td></td><td>Total</td><td></td><td>amazon.de only</td><td class="n">${eur(total)}</td><td>Cheapest of each</td><td class="n">${eur(mix)}</td></tr>`;
 const prints=[
  ['1','Fit test','Same as top','Flat. Print first, about 15 minutes'],
- ['1','Top','PLA or PETG','Upside down, top face on the bed. No supports'],
- ['1','Base','PLA or PETG','Flat, posts up'],
- ['1','Pad sheet','TPU 95A','Web down, pads up, slow. External spool'],
+ ['1','Top','Light grey PLA or PETG','Upside down, top face on the bed. No supports'],
+ ['1','Base','Light grey PLA or PETG','Flat, posts up'],
+ ['1','Pad sheet','Black TPU 95A','Web down, pads up, slow. External spool'],
  ['15','White key cap','White PLA','Top face on the bed, 0.12 mm layers'],
- ['10','Black key cap','Black PLA','Same as white keys'],
- ['4','Button cap','Any','Top face on the bed'],
- ['8','Knob cap','Any','Top face on the bed'],
+ ['10','Black key cap','Dark grey PLA','Same as white keys'],
+ ['4','Button cap','Dark grey PLA','Top face on the bed'],
+ ['8','Knob cap','Blue, green, white, orange PLA, 2 each','Top face on the bed; one AMS load'],
 ];
 document.getElementById('printRows').innerHTML=prints.map(r=>`<tr><td class="q">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
 const pins=[['GP0–GP4','Switch matrix rows'],['GP5–GP10','Switch matrix columns'],['GP12–GP15','Mux channel select'],['GP26','Mux signal (pads, knobs)'],['GP27, GP28','Joystick X, Y'],['GP16–GP18','Speaker amp audio (and optional Line Out)'],['GP19','Speaker amp mute'],['5V (VBUS)','Speaker amp power only'],['3V3, GND','Power for knobs, pads, mux, joystick']];
@@ -247,29 +296,28 @@ const s=document.getElementById('layout');
 const blacks=[0,1,3,4,5,7,8,10,11,12];
 const draw=()=>{
   const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  const D=192,top=56,bot=34,k=Math.min((W-4)/250,(H-top-bot)/D);
+  const D=124,top=56,bot=34,k=Math.min((W-4)/250,(H-top-bot)/D);
   const ox=(W-250*k)/2,oy=top+((H-top-bot)-D*k)/2;
   const X=x=>ox+x*k,Y=y=>oy+(D-y)*k;
   const rect=(cx,cy,w,h,f,r=1)=>`<rect x="${X(cx-w/2)}" y="${Y(cy+h/2)}" width="${w*k}" height="${h*k}" rx="${r*k}" fill="${f}"/>`;
-  let g=`<rect x="${X(0)+6}" y="${Y(D)+8}" width="${250*k}" height="${D*k}" rx="${5*k}" fill="var(--rule)"/>`;
-  g+=`<rect x="${X(0)}" y="${Y(D)}" width="${250*k}" height="${D*k}" rx="${5*k}" fill="var(--body)"/>`;
-  g+=`<rect x="${X(0)}" y="${Y(D)}" width="${250*k}" height="${D*k}" rx="${5*k}" fill="none" stroke="var(--body2)" stroke-width="${Math.max(1,1.2*k)}"/>`;
-  for(let i=0;i<7;i++)g+=rect(121,156+4*i,26,2,'var(--body2)',1);
-  for(let i=0;i<15;i++)g+=rect(13+16*i,22,15,30,'var(--key)',1.2);
-  for(const i of blacks)g+=rect(13+16*i+8,52,10,22,'var(--keyb)',1.2);
-  for(const [x,y] of [[17,85],[37,85],[17,105],[37,105]])g+=rect(x,y,12,12,'var(--cap)',1.5);
-  g+=`<circle cx="${X(27)}" cy="${Y(138)}" r="${13*k}" fill="var(--body2)"/><circle cx="${X(27)}" cy="${Y(138)}" r="${6.5*k}" fill="var(--cap)"/>`;
-  for(let r=0;r<2;r++)for(let c=0;c<4;c++)g+=rect(70+34*c,95+34*r,30,30,'var(--coral)',2.5);
-  for(let r=0;r<4;r++)for(let c=0;c<2;c++){const x=207+22*c,y=85+22*r;g+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${8*k}" fill="var(--cap)"/><line x1="${X(x)}" y1="${Y(y)}" x2="${X(x)}" y2="${Y(y+7)}" stroke="var(--body2)" stroke-width="${Math.max(1.5,1*k)}" stroke-linecap="round"/>`;}
+  const dot=(x,y,r,f)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${r*k}" fill="${f}"/>`;
+  const grey='#c9ccd1',edge='#a3a8b0',dark='#2b2d31',knobs=['#2f6fd6','#2fa84f','#f0f0f0','#f26b2a'];
+  let g=`<rect x="${X(0)+6}" y="${Y(D)+8}" width="${250*k}" height="${D*k}" rx="${6*k}" fill="var(--rule)"/>`;
+  g+=`<rect x="${X(0)}" y="${Y(D)}" width="${250*k}" height="${D*k}" rx="${6*k}" fill="${grey}" stroke="${edge}" stroke-width="${Math.max(1,1.2*k)}"/>`;
+  for(let i=0;i<15;i++)g+=rect(13+16*i,18.5,15,22,'#f5f6f8',1);
+  for(const i of blacks)g+=rect(21+16*i,40.5,15,18,dark,1);
+  for(let i=0;i<4;i++)g+=rect(14+17*i,62,13,13,dark,1.5);
+  for(let i=0;i<8;i++)g+=rect(88+21*i,62,18,18,dark,2);
+  g+=dot(26,98,1,edge);for(const [r,n] of [[5.5,8],[11,14],[16.5,20]])for(let j=0;j<n;j++){const t=2*Math.PI*j/n;g+=dot(26+r*Math.cos(t),98+r*Math.sin(t),1,edge);}
+  g+=dot(63,98,13,edge)+dot(63,98,11,knobs[0]);
+  for(let i=0;i<8;i++){const x=88+21*i;g+=dot(x,98,9,knobs[i%4])+`<line x1="${X(x)}" y1="${Y(98)}" x2="${X(x)}" y2="${Y(105)}" stroke="${dark}" stroke-width="${Math.max(1.5,1*k)}" stroke-linecap="round"/>`;}
   const narrow=k<1.3,lead=(x,y1,y2)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="var(--mute)" stroke-width="1"/>`;
-  // Two label rows so neighbours never collide: row A higher, row B lower.
-  const rA=top-30,rB=top-10;
-  g+=lead(X(27),rA+6,Y(151))+lead(X(172),rA+6,Y(146))+lead(X(121),rB+6,Y(181))+lead(X(229),rB+6,Y(159))+lead(X(125),Y(7),H-bot+8);
-  g+=`<text x="${X(2)}" y="${rA}" text-anchor="start">${narrow?'Joystick':'Joystick + 4 buttons'}</text>`;
-  g+=`<text x="${X(172)}" y="${rA}" text-anchor="middle">8 pads</text>`;
-  g+=`<text x="${X(121)}" y="${rB}" text-anchor="middle">Speaker</text>`;
-  g+=`<text x="${Math.min(X(229)+20,W-2)}" y="${rB}" text-anchor="end">8 knobs</text>`;
-  g+=`<text x="${X(125)}" y="${H-bot+24}" text-anchor="middle">${narrow?'25 keys':'25 keys on MX switches, 250 × 192 mm'}</text>`;
+  const rA=top-10;
+  g+=lead(X(26),rA+6,Y(116))+lead(X(63),rA+6,Y(111))+lead(X(161),rA+6,Y(108));
+  g+=`<text x="${X(2)}" y="${rA}" text-anchor="start">Speaker</text>`;
+  g+=`<text x="${X(63)}" y="${rA}" text-anchor="middle">Joystick</text>`;
+  g+=`<text x="${X(161)}" y="${rA}" text-anchor="middle">8 knobs</text>`;
+  g+=`<text x="${X(125)}" y="${H-bot+24}" text-anchor="middle">${narrow?'4 buttons, 8 pads, 25 keys':'4 buttons and 8 pads, then 25 keys · 250 × 124 mm'}</text>`;
   s.innerHTML=g;
 };
 const ro=new ResizeObserver(draw);ro.observe(s);draw();

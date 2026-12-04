@@ -1,6 +1,6 @@
 # PROJEKT-MIDI
 
-A small, 3D-printed MIDI Synth whose layout is inspired by AKAI-style mini controllers (keys + pads + knobs). It plays its own sound through its Built-in Speaker or a Bluetooth Speaker, and also sends MIDI to a Host. This glossary sets the shared language for its design, fabrication and behaviour.
+A small, 3D-printed MIDI Synth styled after the Teenage Engineering OP-1 (keys, a row of pads, a row of knobs, no screen). It plays its own sound through its Built-in Speaker or a Bluetooth Speaker, and also sends MIDI to a Host. This glossary sets the shared language for its design, fabrication and behaviour.
 
 ## The instrument
 
