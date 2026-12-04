@@ -20,6 +20,14 @@ _Avoid_: internal speaker, onboard speaker, speaker (on its own)
 The small amplifier board that drives the Built-in Speaker.
 _Avoid_: amplifier module, driver, DAC
 
+**Battery**:
+The rechargeable cell inside the Enclosure that powers the Instrument without a cable. It charges whenever USB is plugged in.
+_Avoid_: LiPo (that's the cell type), accu, power bank
+
+**Power Switch**:
+The slide switch on the right side that connects the Battery. With USB plugged in the Instrument runs whether it's on or off.
+_Avoid_: on/off button, Button (Buttons are the four Controls)
+
 **Bluetooth Speaker**:
 An external wireless speaker or headphones the Instrument can send its audio to.
 _Avoid_: output, sink, headset, speaker (on its own)

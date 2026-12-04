@@ -11,6 +11,10 @@ measured part only needs its number changed. Sources:
                L15 shaft measured from the mounting face, knurl 7, terminals 20 + 4.5 mm
   FSR402       Interlink: 18.3 mm disc, 0.46 mm, 56 mm long with the tail
   KY-023       NO DRAWING FOUND: sellers say 34 x 26 mm and 26-32 mm tall. MEASURE yours.
+  LiPo         EFASO 603450 listing: 50 x 34 x 6 mm with its protection board
+  TP4056       seller listings: 28 x 17.3 mm board, 4.9 mm tall with the USB-C socket
+  SS12D00      C&K SS drawing: body 9 x 3.6 x 3.5, lever 1.5 mm, travel 2; clone listing 8.8 x 4.2 x 3.8,
+               G5 = lever 5 mm above the cover
 """
 import json, sys
 
@@ -65,6 +69,12 @@ param("joy_cap_d", "24 mm", "KY-023 thumb cap. MEASURE")
 param("joy_cap_h", "10 mm")
 param("spk_depth", "5 mm", "Speaker frame to back of magnet; check the one you buy")
 param("fsr_d", "18.3 mm")
+param("lipo_l", "50 mm", "LiPo cell incl. protection board; check the one you buy")
+param("lipo_w", "34 mm")
+param("lipo_t", "6 mm")
+param("chg_l", "28 mm", "TP4056 charger board")
+param("chg_w", "17.3 mm")
+param("pwr_lever", "5 mm", "SS12D00G5 lever above the switch cover")
 
 L = dict(screw="-40 mm", fsr="30 mm", pad="60 mm", top="110 mm", sw="150 mm", cap="190 mm")
 PRESS = "- press * mx_travel"
@@ -147,6 +157,20 @@ for k in range(8):
 box("Amp", "120 mm", "100 mm", "1 mm", "19.4 mm", "17.8 mm", "1.6 mm")                                       # behind the Pots; under the speaker it limits its depth
 box("Amp", "120 mm", "110 mm", "2.6 mm", "7.6 mm", "7.6 mm", "7 mm", join=True)                              # screw terminal, behind the Pot bodies
 
+# --- Power Switch, glued into its pocket in the right wall, lever through the slot (shown OFF)
+z = lambda e: up(e, L["top"])
+cover = "case_w - wall_t + pwr_pocket"
+box("Power Switch", f"{cover} - 3.8 mm", "pwr_y - 4.5 mm", z("pwr_z - 2.1 mm"), "3.8 mm", "9 mm", "4.2 mm")
+box("Power Switch", cover, "pwr_y - 1.75 mm", z("pwr_z - 0.75 mm"), "pwr_lever", "1.5 mm", "1.5 mm", join=True)
+for dy in ("- 2.5 mm", "", "+ 2.5 mm"):
+    box("Power Switch", f"{cover} - 6.8 mm", f"pwr_y {dy} - 0.4 mm", z("pwr_z - 0.25 mm"), "3 mm", "0.8 mm", "0.5 mm", join=True)
+
+# --- Battery under the Keys, charger beside it (1 mm foam tape)
+box("LiPo", "150 mm", "6 mm", "1 mm", "lipo_l", "lipo_w", "lipo_t")
+box("Charger", "205 mm", "28 mm", "1 mm", "chg_l", "chg_w", "1.2 mm")
+box("Charger", "204.4 mm", "28 mm + chg_w / 2 - 4.5 mm", "2.2 mm", "7.4 mm", "9 mm", "3.3 mm", join=True)   # USB-C socket
+box("Charger", "216 mm", "31 mm", "2.2 mm", "5 mm", "4 mm", "1.5 mm", join=True)                              # TP4056 chip
+
 # --- Screws from below into the Top's bosses
 scr = []
 for x in ["boss_in", "case_w - boss_in"]:
@@ -165,6 +189,6 @@ KNOB = ["#2f6fd6", "#2fa84f", "#f0f0f0", "#f26b2a"]  # blue, green, white, orang
 for n in range(8): color([f"Knob Cap {n + 1}" if n < 7 else "Knob Cap"], KNOB[n % 4])
 color(pots, "#8a8f99"); color(["Joystick"], "#2b6cb0"); color(["Speaker"], "#555a63")
 color(fsr, "#c9a227"); color(["Pico 2 W"], "#2f855a"); color(["USB Plug"], "#9aa0a6")
-color(["Perfboard"], "#b7894a"); color(["Mux", "Amp"], "#6b46c1"); color(["Resistors"], "#4a90d9")
+color(["Perfboard"], "#b7894a"); color(["LiPo"], "#8fa3b8"); color(["Charger"], "#1f4e9c"); color(["Power Switch"], "#222428"); color(["Mux", "Amp"], "#6b46c1"); color(["Resistors"], "#4a90d9")
 color(scr, "#c0c0c0")
 open(sys.argv[1], "w").write('{\n  "commands": [\n' + ",\n".join("    " + json.dumps(c, ensure_ascii=False) for c in C) + "\n  ]\n}\n")

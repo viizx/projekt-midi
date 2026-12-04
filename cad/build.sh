@@ -24,8 +24,8 @@ for press in 0 1; do  # fit check, keys up and keys held down
 done
 n() { p=$1; shift; for i in "$@"; do printf '"%s%s",' "$p" "$i"; done; }
 CAPS="$(n 'Key Cap White ' 1 2 3 4 5 6 7 8 9 10 11 12 13 14)$(n 'Key Cap Black ' 16 17 18 19 20 21 22 23 24)$(n 'Button Cap ' 26 27 28)$(n 'Knob Cap ' 1 2 3 4 5 6 7)\"Key Cap White\",\"Key Cap Black\",\"Button Cap\",\"Knob Cap\","
-ONTOP="$(n 'Slider ' 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29)$(n 'Switch ' 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29)$(n 'Pot ' 1 2 3 4 5 6 7 8)\"Joystick\",\"Speaker\","
-ONBASE="$(n 'FSR ' 1 2 3 4 5 6 7 8)\"Pico 2 W\",\"USB Plug\",\"Perfboard\",\"Mux\",\"Resistors\",\"Amp\","
+ONTOP="$(n 'Slider ' 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29)$(n 'Switch ' 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29)$(n 'Pot ' 1 2 3 4 5 6 7 8)\"Joystick\",\"Speaker\",\"Power Switch\","
+ONBASE="$(n 'FSR ' 1 2 3 4 5 6 7 8)\"Pico 2 W\",\"USB Plug\",\"Perfboard\",\"Mux\",\"Resistors\",\"Amp\",\"LiPo\",\"Charger\","
 SCREWS="$(n 'Screw ' 1 2 3 4)"
 step() { # step NAME "BODIES TO HIDE," [snapshot options]
   out=$1; hide=$2; shift 2
@@ -43,6 +43,8 @@ rm out/.step.json
 $C snapshot --in out/assembly.sc --out out/section.png --section y=62,flip --camera '{"target":[125,62,14],"yaw":0,"pitch":0.15,"distance":200}' --width 1400 --height 600 --no-grid --no-axes >/dev/null
 sips -c 400 1150 out/section.png >/dev/null
 echo "wrote out/section.png"
+$C snapshot --in out/assembly.sc --out out/right-side.png --camera '{"target":[250,70,8],"yaw":-0.3,"pitch":0.2,"distance":110}' --width 1000 --height 500 --no-grid --no-axes >/dev/null
+echo "wrote out/right-side.png"
 $C snapshot assembly.json --in out/midi-synth.sc --param explode=1 --out out/exploded.png --view iso --width 1400 --height 1400 --no-grid --no-axes --body Top:opacity=0.3 >/dev/null
 sips -c 1200 960 out/exploded.png >/dev/null
 echo "wrote out/exploded.png"

@@ -4,7 +4,7 @@ Rule: print everything that can be printed, buy only what can't.
 
 ## Buy
 
-Links are amazon.de listings that deliver to Croatia, checked on 4 Dec 2026. Prices are per order (most are multi-packs, so you get spares) and don't include shipping: orders Amazon ships itself are free over €49. The AliExpress column is the cheaper option, delivered to Croatia in 1–3 weeks, and most of those listings ship free. On a listing with options, pick the one named in the link. Taking the cheaper of the two for each part comes to €70.56.
+Links are amazon.de listings that deliver to Croatia, checked on 4 Dec 2026. Prices are per order (most are multi-packs, so you get spares) and don't include shipping: orders Amazon ships itself are free over €49. The AliExpress column is the cheaper option, delivered to Croatia in 1–3 weeks, and most of those listings ship free. On a listing with options, pick the one named in the link. Taking the cheaper of the two for each part comes to €86.77.
 
 | Need | Part | Why it can't be printed | amazon.de order | AliExpress (cheaper) |
 |---|---|---|---|---|
@@ -21,8 +21,12 @@ Links are amazon.de listings that deliver to Croatia, checked on 4 Dec 2026. Pri
 | 4 + 4 | **M3 × 8 mm and M2 × 6 mm self-tapping screws** | Top to Base; Joystick module | [1080-piece M2/M2.5/M3 set, €7.34](https://www.amazon.de/dp/B0CWSST7RH) | Amazon is cheaper |
 | ~10 m | **Hookup wire**, 26 AWG, several colours | Wiring | [6 colours × 6 m, €11.55](https://www.amazon.de/dp/B0C9MB4DTY) | [pick 26 AWG, 6 × 3 m, €4.75](https://www.aliexpress.com/item/1005010394567962.html) |
 | 1 | **Small perfboard** (~5 × 7 cm) | Mux, resistors, Pico | [kit, €7.30](https://www.amazon.de/dp/B08JCJ4QP7) | [10 boards, €3.23](https://www.aliexpress.com/item/1005010157178337.html) |
-| 1 | **Micro-USB data cable** (you probably have one) | Power + MIDI | — | — |
-| | | **Total** | **€123.08** + shipping | **€70.56** taking the cheaper of each |
+| 1 | **LiPo cell 3.7 V, 1000–1250 mAh, with protection board**, at most 6 × 34 × 50 mm (603450) | The Battery, under the Keys | [EFASO 603450 1250 mAh, JST-PH, €13.55](https://www.amazon.de/dp/B0D51MD3FN) + €4.90 delivery | Buy this one from Amazon: the cheap AliExpress cells have few, poor reviews |
+| 1 | **TP4056 USB-C charger board with protection** (DW01) | Charges the Battery from the Pico's USB. **Change its charge current first**, see [Battery](README.md#battery) | [6 boards, €6.29](https://www.amazon.de/dp/B0FQBRN394) | [1 board, pick 1PCS, €0.95](https://www.aliexpress.com/item/1005012104722935.html) |
+| 1 | **1N5817 Schottky diode** | Lets the Battery and USB share the Pico's power input | [diode kit, 20 × 1N5817, €8.91](https://www.amazon.de/dp/B0C23Z1R4H) | [100 assorted, pick 1N5817, €1.02](https://www.aliexpress.com/item/1005007807556976.html) |
+| 1 | **SS12D00G5 slide switch** (5 mm lever, 0.5 A) | Power Switch in the right wall. The 5 mm lever is needed to reach through the wall | [400 pcs, 5 mm, €9.44](https://www.amazon.de/dp/B0G2XMRF2K) | [50 pcs, pick G5, €0.69](https://www.aliexpress.com/item/1005008848888197.html) |
+| 1 | **Micro-USB data cable** (you probably have one) | Power, charging + MIDI | — | — |
+| | | **Total** | **€161.27** + shipping | **€86.77** taking the cheaper of each |
 
 ### Optional
 
@@ -42,7 +46,7 @@ About 430 g in six colours. Skip any spool you already have. Checked on 4 Dec 20
 | 40 g | **TPU 95A, black** | Pad Sheet (+ optional feet). The P1S prints TPU from an external spool, **not through the AMS** | [SUNLU TPU 95A black, 1 kg, €21.00](https://www.amazon.de/dp/B0BXNWK6NS) | [250 g, pick Black, €14.54](https://www.aliexpress.com/item/1005006860861474.html). Hardness isn't listed; the Pad Sheet is tuned for 95A |
 | | **Total** | | **€72.45** | **€65.99** taking the cheaper of each |
 
-**Everything together:** €195.53 from amazon.de only, or **€136.55** taking the cheaper of each (€70.56 parts + €65.99 filament), before shipping.
+**Everything together:** €233.72 from amazon.de only, or **€152.76** taking the cheaper of each (€86.77 parts + €65.99 filament), before shipping.
 
 ### Tools you need
 Soldering iron + solder, wire stripper, flush cutters, multimeter, small screwdriver.

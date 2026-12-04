@@ -106,7 +106,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
         <div><b>25</b><span>keys, ±3 octaves</span></div>
         <div><b>8</b><span>pads with velocity</span></div>
         <div><b>8</b><span>knobs shaping the sound</span></div>
-        <div><b>≈ €71</b><span>in parts, plus ≈ €66 of filament if you have none</span></div>
+        <div><b>≈ €87</b><span>in parts with the battery, plus ≈ €66 of filament if you have none</span></div>
       </div>
       <p class="status">Status: designed, not built yet. Printer: Bambu Lab P1S. CAD: SolidCraft.</p>
     </div>
@@ -129,7 +129,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
     <div class="outs">
       <div class="node"><b>Built-in speaker</b><span>40 mm, under the round grille at back left. Plays with no delay, straight out of the box</span></div>
       <div class="node"><b>Bluetooth speaker</b><span>For a bigger sound. Press Pair; the built-in speaker goes quiet while it's connected</span></div>
-      <div class="node"><b>Computer over USB</b><span>Shows up as a MIDI device in any DAW. Also powers the instrument</span></div>
+      <div class="node"><b>Computer over USB</b><span>Shows up as a MIDI device in any DAW. Also powers it and charges the built-in battery</span></div>
     </div>
   </div>
   <div class="listen">
@@ -154,7 +154,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 </div></section>
 
 <section class="band" id="buy"><div class="wrap">
-  <h2>Buy only what can't be printed: about €71 mixing AliExpress and Amazon, €123 on amazon.de alone</h2>
+  <h2>Buy only what can't be printed: about €87 mixing AliExpress and Amazon, €161 on amazon.de alone</h2>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Need</th><th>Part</th><th>What it does</th><th>amazon.de</th><th class="n">Amazon €</th><th>AliExpress</th><th class="n">AliExpress €</th></tr></thead>
     <tbody id="buyRows"></tbody>
@@ -174,7 +174,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
     <thead><tr><th>Need</th><th>Spool</th><th>For</th><th>amazon.de</th><th class="n">Amazon €</th><th>AliExpress</th><th class="n">AliExpress €</th></tr></thead>
     <tbody id="spoolRows"></tbody>
   </table></div>
-  <p style="margin-top:14px;color:var(--mute)">Six colours in all; skip any spool you already have. On AliExpress only the TPU is cheaper, and its listing doesn't state the hardness: the pad sheet is tuned for 95A. Parts and filament together come to about €137 mixing both shops, €196 on amazon.de alone.</p>
+  <p style="margin-top:14px;color:var(--mute)">Six colours in all; skip any spool you already have. On AliExpress only the TPU is cheaper, and its listing doesn't state the hardness: the pad sheet is tuned for 95A. Parts and filament together come to about €153 mixing both shops, €234 on amazon.de alone.</p>
 </div></section>
 
 <section class="band" id="assemble"><div class="wrap">
@@ -198,15 +198,15 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
     </div>
   </div>
   <div class="build">
-    <figure><img src="assembly-step-1-base.jpg" alt="The Base with a row of eight round posts topped by yellow FSR discs, the green Pico at the right edge, the brown perfboard with the purple mux and blue resistors at front left, and the small purple amp at the back in the middle." width="980" height="660" loading="lazy">
+    <figure><img src="assembly-step-1-base.jpg" alt="The Base with a row of eight round posts topped by yellow FSR discs, the green Pico at the right edge, the brown perfboard with the purple mux and blue resistors at front left, the small purple amp at the back in the middle, and the grey-blue battery with its blue charger board under where the right-hand keys go." width="980" height="660" loading="lazy">
       <h3 data-n="1">Electronics on the base</h3>
-      <p>Stick the Pico down with 2 mm double-sided foam tape (thinner and the USB plug hits the base), its USB port just inside the slot in the right wall. The perfboard with the mux and the eight 10 kΩ resistors goes at front left, under the buttons and the lowest keys, and the amp at the back in the middle, under where the knobs go, which leaves room for a speaker up to 15 mm deep. Put one FSR on each round post with a small piece of tape.</p></figure>
+      <p>Stick the Pico down with 2 mm double-sided foam tape (thinner and the USB plug hits the base), its USB port just inside the slot in the right wall. The perfboard with the mux and the eight 10 kΩ resistors goes at front left, under the buttons and the lowest keys, and the amp at the back in the middle, under where the knobs go, which leaves room for a speaker up to 15 mm deep. Put one FSR on each round post with a small piece of tape. Tape the battery flat under the right-hand keys and the charger beside it, nothing pressing on the cell. Lower the charger's current first (two 10 kΩ resistors in place of its 1.2 kΩ one), or a laptop can't power it while it charges.</p></figure>
     <figure><img src="assembly-step-2-pad-sheet.jpg" alt="The black TPU pad sheet laid over the row of posts, each of its eight pads resting on an FSR." width="980" height="660" loading="lazy">
       <h3 data-n="2">Pad sheet on the FSRs</h3>
       <p>Lay the TPU pad sheet over the posts so each pad sits on its FSR. Nothing holds it yet: closing the top clamps its edges.</p></figure>
     <figure><img src="assembly-step-3-top-underside.jpg" alt="The Top seen from below: red switch bodies along the front, the eight pad openings in a row, eight round pot bodies along the back, the round speaker and the blue joystick board in the back-left corner." width="980" height="660" loading="lazy">
       <h3 data-n="3">Parts into the top, then wire</h3>
-      <p>Clip the 29 switches in from the top face. Turn the top over: snap the small locating tab off each pot, push the 8 pots through from below with the terminals facing the front, toward the pads, and tighten their nuts on top, hot-glue the speaker into its ring under the grille, cone toward the grille, and screw the joystick to its four posts with M2 screws. Then solder the switch matrix and wire everything to the Pico as in <a href="#wiring">Wiring</a>, leaving about 10 cm of slack so the top can lie open next to the base.</p></figure>
+      <p>Clip the 29 switches in from the top face. Turn the top over: snap the small locating tab off each pot, push the 8 pots through from below with the terminals facing the front, toward the pads, and tighten their nuts on top, hot-glue the speaker into its ring under the grille, cone toward the grille, screw the joystick to its four posts with M2 screws, and hot-glue the power switch into its pocket in the right wall, lever through the slot. Then solder the switch matrix and wire everything to the Pico as in <a href="#wiring">Wiring</a>, leaving about 10 cm of slack so the top can lie open next to the base.</p></figure>
     <figure><img src="assembly-step-4-assembled.jpg" alt="The finished instrument: a light-grey slab with white and dark keys, four dark buttons and eight dark pads in one row, a round speaker grille, a blue joystick and eight knobs in blue, green, white and orange." width="980" height="660" loading="lazy">
       <h3 data-n="4">Close and put the caps on</h3>
       <p>Fold the top onto the base so the pads come up through their holes, and fix it with four M3 × 8 screws from below. Press on the key, button and knob caps. Turn each pot fully left before its knob cap goes on, with the pointer at about 7 o'clock.</p></figure>
@@ -232,6 +232,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
     <li><b>Bluetooth delay.</b> All Bluetooth speakers lag about 100–250 ms. That's fine for drums and listening, but you'll notice it when playing live, so the built-in speaker is the default.</li>
     <li><b>Small speaker, small bass.</b> A 40 mm speaker in a 22 mm-thick case is for practice. Bluetooth gives the bigger sound.</li>
     <li><b>Keys play at one fixed loudness.</b> See the switch decision above.</li>
+    <li><b>Battery life is an estimate.</b> Roughly 6–10 hours, from an expected 100–150 mA average; nothing is measured yet, and there's no battery gauge.</li>
     <li><b>Untested on hardware.</b> The firmware hasn't been compiled or run on a Pico yet. The synth engine has been checked on a laptop.</li>
   </ul>
 </div></section>
@@ -240,7 +241,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
   <div>
     <h2>Wiring fits on 22 pins</h2>
     <p>The switches share a 5 × 6 matrix with one diode each, stripe toward the row. The pads and knobs share one 16-channel analog mux: channels 0–7 are the pads, 8–15 the knobs.</p>
-    <p>Everything runs on 3.3 V except the speaker amp, which takes 5 V from USB. Never feed 5 V into the knobs, pads, mux or joystick, because the Pico's analog inputs can't take it.</p>
+    <p>Everything runs on 3.3 V except the speaker amp and the battery charger, which take the raw USB or battery supply. Never feed that into the knobs, pads, mux or joystick, because the Pico's analog inputs can't take it. The battery joins through a diode, as in Raspberry Pi's datasheet, so USB and battery never feed each other; with USB plugged in it runs from USB and charges.</p>
   </div>
   <div class="scroll"><table>
     <thead><tr><th>Pico pins</th><th>Connects to</th></tr></thead>
@@ -278,11 +279,15 @@ const buy=[
  ['8','M2 and M3 self-tapping screws','Top to base; joystick mount','B0CWSST7RH','1080-piece set',7.34,'','',0],
  ['~10 m','26 AWG silicone wire','Wiring','B0C9MB4DTY','6 colours × 6 m',11.55,'1005010394567962','pick 26 AWG, 6 × 3 m',4.75],
  ['1','Perfboard','Holds the mux and resistors','B08JCJ4QP7','5 × 7 cm kit',7.30,'1005010157178337','10 boards, 5 × 7 cm',3.23],
+ ['1','LiPo cell, 3.7 V 1250 mAh, 50 × 34 × 6 mm','The built-in battery (+ €4.90 delivery)','B0D51MD3FN','EFASO 603450, protected',13.55,'','Buy from Amazon: cheap cells review poorly',0],
+ ['1','TP4056 USB-C charger board, protected','Charges the battery from the Pico\'s USB; lower its charge current first','B0FQBRN394','6 boards',6.29,'1005012104722935','1 board',0.95],
+ ['1','1N5817 Schottky diode','Lets battery and USB share the power input','B0C23Z1R4H','diode kit',8.91,'1005007807556976','100 assorted, pick 1N5817',1.02],
+ ['1','SS12D00G5 slide switch, 5 mm lever','Power switch in the right wall','B0G2XMRF2K','400 switches',9.44,'1005008848888197','50, pick G5',0.69],
 ];
 const eur=n=>'€'+n.toFixed(2);
 const total=buy.reduce((a,r)=>a+r[5],0);
 const mix=buy.reduce((a,r)=>a+(r[6]?r[8]:r[5]),0);
-document.getElementById('buyRows').innerHTML=buy.map(r=>`<tr><td class="q">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td><a href="https://www.amazon.de/dp/${esc(r[3])}">${esc(r[4])}</a></td><td class="n">${eur(r[5])}</td><td>${r[6]?`<a href="https://www.aliexpress.com/item/${esc(r[6])}.html">${esc(r[7])}</a>`:'Amazon is cheaper'}</td><td class="n">${r[6]?eur(r[8]):''}</td></tr>`).join('')+`<tr class="total"><td></td><td>Total</td><td></td><td>amazon.de only</td><td class="n">${eur(total)}</td><td>Cheapest of each</td><td class="n">${eur(mix)}</td></tr>`;
+document.getElementById('buyRows').innerHTML=buy.map(r=>`<tr><td class="q">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td><a href="https://www.amazon.de/dp/${esc(r[3])}">${esc(r[4])}</a></td><td class="n">${eur(r[5])}</td><td>${r[6]?`<a href="https://www.aliexpress.com/item/${esc(r[6])}.html">${esc(r[7])}</a>`:(r[7]||'Amazon is cheaper')}</td><td class="n">${r[6]?eur(r[8]):''}</td></tr>`).join('')+`<tr class="total"><td></td><td>Total</td><td></td><td>amazon.de only</td><td class="n">${eur(total)}</td><td>Cheapest of each</td><td class="n">${eur(mix)}</td></tr>`;
 const prints=[
  ['1','Fit test','Same as top','Flat. Print first, about 15 minutes'],
  ['1','Top','Light grey PLA or PETG','Upside down, top face on the bed. No supports'],
@@ -302,7 +307,7 @@ const spools=[
 const sAll=spools.reduce((a,r)=>a+r[5],0),sMix=spools.reduce((a,r)=>a+(r[6]?r[8]:r[5]),0);
 document.getElementById('spoolRows').innerHTML=spools.map(r=>`<tr><td class="q">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td><a href="https://www.amazon.de/dp/${esc(r[3])}">${esc(r[4])}</a></td><td class="n">${eur(r[5])}</td><td>${r[6]?`<a href="https://www.aliexpress.com/item/${esc(r[6])}.html">${esc(r[7])}</a>`:'Amazon is cheaper'}</td><td class="n">${r[6]?eur(r[8]):''}</td></tr>`).join('')+`<tr class="total"><td></td><td>Total</td><td></td><td>amazon.de only</td><td class="n">${eur(sAll)}</td><td>Cheapest of each</td><td class="n">${eur(sMix)}</td></tr>`;
 document.getElementById('printRows').innerHTML=prints.map(r=>`<tr><td class="q">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
-const pins=[['GP0–GP4','Switch matrix rows'],['GP5–GP10','Switch matrix columns'],['GP12–GP15','Mux channel select'],['GP26','Mux signal (pads, knobs)'],['GP27, GP28','Joystick X, Y'],['GP16–GP18','Speaker amp audio (and optional Line Out)'],['GP19','Speaker amp mute'],['5V (VBUS)','Speaker amp power only'],['3V3, GND','Power for knobs, pads, mux, joystick']];
+const pins=[['GP0–GP4','Switch matrix rows'],['GP5–GP10','Switch matrix columns'],['GP12–GP15','Mux channel select'],['GP26','Mux signal (pads, knobs)'],['GP27, GP28','Joystick X, Y'],['GP16–GP18','Speaker amp audio (and optional Line Out)'],['GP19','Speaker amp mute'],['VSYS','Speaker amp power; battery in through the diode'],['VBUS (5 V)','Battery charger input'],['3V3, GND','Power for knobs, pads, mux, joystick']];
 document.getElementById('pinRows').innerHTML=pins.map(r=>`<tr><td class="q"><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
 
 // Top view, drawn from the CAD parameters (mm). CAD y runs from the front edge backwards.
