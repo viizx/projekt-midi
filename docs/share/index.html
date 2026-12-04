@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROJEKT-MIDI Build Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday maker project, shared with a friend: clear, specific, a little proud
+   IDEA the instrument's own build sheet: a true-to-scale top view, then the parts and steps
+   PICTURE top view of the Instrument drawn from the CAD numbers, labelled on the drawing
+   COLOUR white ground, printed-PLA slate body, TPU coral pads as the one accent
+   TYPE Space Grotesk headings + Inter text
+   LAYOUT laptop: title and key figures left, drawing right; phone: title, drawing, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e131c);--ink:light-dark(#141821,#e8ecf3);--mute:light-dark(#566072,#a0aabb);--rule:light-dark(#e2e6ee,#243045);--panel:light-dark(#f2f4f8,#151c29);--body:light-dark(#33466a,#3d5380);--body2:light-dark(#24324d,#2a3a5a);--cap:light-dark(#dde1e8,#c9cfda);--key:#f5f6f8;--keyb:#181b22;--coral:#ff6b4a;--coralt:light-dark(#d9431f,#ff8a6e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(36px,5vw,52px);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);font-weight:600;margin-bottom:14px;text-wrap:balance}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--coralt)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.first{display:grid;gap:28px;align-items:center}
+@media(min-width:900px){.first{grid-template-columns:minmax(0,340px) minmax(0,1fr)}}
+.lede{font-size:18px;color:var(--mute);margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:22px;border-top:1px solid var(--rule)}
+.stats div{padding:12px 0;border-bottom:1px solid var(--rule)}
+.stats b{display:block;font:600 28px/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.stats span{color:var(--mute);font-size:14px}
+.status{margin-top:18px;font-size:14px;color:var(--mute)}
+.fig{position:relative;width:100%;aspect-ratio:250/260;max-height:600px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:500 14px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--rule)}
+nav .wrap{display:flex;gap:6px 22px;overflow-x:auto;padding:12px max(5vw,16px);white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--coralt)}
+@media(max-width:900px){nav{position:static}}
+.flow{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.2fr);align-items:center;margin:8px 0 22px}
+.node{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.node b{font-family:"Space Grotesk",sans-serif;font-size:17px;display:block;margin-bottom:4px}
+.node span{color:var(--mute);font-size:14px;display:block}
+.node.brain{background:var(--body);border-color:var(--body);color:#fff}
+.node.brain span{color:#d5ddec}
+.outs{display:grid;gap:10px}
+.arrow{font-size:22px;color:var(--mute);text-align:center}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg)}}
+.listen{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--panel);border-radius:10px;padding:14px 16px}
+.listen audio{width:min(100%,380px)}
+.listen p{margin:0;font-size:15px}
+.two{display:grid;gap:28px}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;padding:16px 0;border-top:1px solid var(--rule)}
+ol.steps li::before{content:counter(s);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--body);color:#fff;display:grid;place-items:center;font:600 17px "Space Grotesk",sans-serif}
+ol.steps li.now::before{background:var(--coral)}
+ol.steps p{margin:0;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--coralt);margin-left:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mute);border-bottom:1px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.q{white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.total td{border-bottom:0;font-weight:600}
+td small{display:block;color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+.cards{display:grid;gap:16px}
+@media(min-width:760px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{border:1px solid var(--rule);border-radius:10px;padding:18px}
+.card p{color:var(--mute);margin-bottom:8px}
+.card p:last-child{margin:0}
+ul.plain{margin:0;padding-left:20px}
+ul.plain li{margin-bottom:8px}
+.cad{display:grid;gap:24px;align-items:center}
+@media(min-width:900px){.cad{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.cad img{width:100%;height:auto;display:block}
+code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}.stack td.wide{display:block;text-align:left}.stack td.wide::before{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap first">
+    <div>
+      <h1>PROJEKT-MIDI</h1>
+      <p class="lede">A 3D-printed mini synth inspired by AKAI's mini keyboards. It plays its own sounds through a built-in speaker or a Bluetooth speaker, and sends USB MIDI to a computer at the same time.</p>
+      <div class="stats">
+        <div><b>25</b><span>keys, ±3 octaves</span></div>
+        <div><b>8</b><span>pads with velocity</span></div>
+        <div><b>8</b><span>knobs shaping the sound</span></div>
+        <div><b>≈ €81</b><span>in bought parts</span></div>
+      </div>
+      <p class="status">Status: designed, not built yet. Printer: Bambu Lab P1S. CAD: SolidCraft.</p>
+    </div>
+    <div class="fig" role="img" aria-label="Top view of the instrument drawn to scale: 25 keys along the front, joystick and four buttons at back left, eight coral pads in the middle, a speaker grille behind the pads, eight knobs at back right."><svg id="layout"></svg></div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#how">How it works</a><a href="#roadmap">Roadmap</a><a href="#buy">What to buy</a><a href="#print">What to print</a><a href="#decisions">Decisions</a><a href="#wiring">Wiring</a><a href="#cad">CAD model</a>
+</div></nav>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>One small board does everything</h2>
+  <p>A Raspberry Pi Pico 2 W reads every control, runs the synth, plays the speaker and talks to the computer.</p>
+  <div class="flow">
+    <div class="node"><b>Controls</b><span>25 keys and 4 buttons on MX switches, 8 pressure-sensing pads, 8 knobs, 1 joystick</span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node brain"><b>Pico 2 W</b><span>Scans the controls, runs an 8-voice synth plus an 8-sound drum kit</span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="outs">
+      <div class="node"><b>Built-in speaker</b><span>40 mm, behind the pads. Plays with no delay, straight out of the box</span></div>
+      <div class="node"><b>Bluetooth speaker</b><span>For a bigger sound. Press Pair; the built-in speaker goes quiet while it's connected</span></div>
+      <div class="node"><b>Computer over USB</b><span>Shows up as a MIDI device in any DAW. Also powers the instrument</span></div>
+    </div>
+  </div>
+  <div class="listen">
+    <audio controls preload="none" src="demo.wav"></audio>
+    <p><b>Hear it.</b> The synth engine running on a laptop: an arpeggio with kick and hi-hat, once with each of its 4 waveforms.</p>
+  </div>
+</div></section>
+
+<section class="band" id="roadmap" style="background:var(--panel)"><div class="wrap two">
+  <div>
+    <h2>Prove the electronics before printing anything</h2>
+    <p>The riskiest part is Bluetooth audio from the Pico, so it is tested on a breadboard first. Everything after that is printing, soldering and tuning.</p>
+    <p>Later ideas, not built yet: playing the synth from a computer, an arpeggiator, saved sounds, key velocity and a battery.</p>
+  </div>
+  <ol class="steps">
+    <li class="now"><h3>Prove the board <span class="tag">first</span></h3><p>Pico 2 W on a breadboard: play the Bluetooth example to a speaker, check the computer sees a MIDI device, and hear the built-in speaker through its amp.</p></li>
+    <li><h3>Fit test</h3><p>A 15-minute test piece checks that a switch clips in and a knob fits. Tune the hole sizes in SolidCraft if needed.</p></li>
+    <li><h3>Print all parts</h3><p>The enclosure top takes almost the whole 256 mm bed. The pad sheet is TPU, so it's printed from an external spool rather than the AMS.</p></li>
+    <li><h3>Assemble and wire</h3><p>Hand-wired: a diode matrix for the switches and one 16-channel mux for the pads and knobs.</p></li>
+    <li><h3>Tune</h3><p>Pad sensitivity, knob smoothing and joystick dead zone are constants at the top of the firmware.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="buy"><div class="wrap">
+  <h2>Buy only what can't be printed: about €81</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Qty</th><th>Part</th><th>What it does</th><th class="n">≈ €</th></tr></thead>
+    <tbody id="buyRows"></tbody>
+  </table></div>
+  <p style="margin-top:14px;color:var(--mute)">Optional: a PCM5102A I2S DAC module with 3.5 mm jack (≈ €4) for a headphone or line output. A velostat sheet can replace the FSRs for less money but less consistency. Prices are rough online figures from Dec 2026.</p>
+</div></section>
+
+<section class="band" id="print" style="background:var(--panel)"><div class="wrap">
+  <h2>Everything else is printed: 8 parts, about 550 g of filament</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Qty</th><th>Part</th><th>Material</th><th>How to print</th></tr></thead>
+    <tbody id="printRows"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="decisions"><div class="wrap">
+  <h2>Two choices shape the build</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>One Pico 2 W instead of an ESP32</h3>
+      <p>Bluetooth speakers need Classic Bluetooth audio (A2DP). The ESP32-S3 only has Bluetooth Low Energy. The original ESP32 has the right Bluetooth but no USB, so it can't be a USB MIDI device. The Pico 2 W does both for about €8.</p>
+      <p>Fallback if Pico Bluetooth audio disappoints: keep the Pico for USB and controls, and add an ESP32 for sound.</p>
+    </div>
+    <div class="card">
+      <h3>Keyboard switches under printed key caps</h3>
+      <p>MX switches cost about €0.30 each, have 4 mm of travel, and clip straight into the printed top. The trade-off is that keys can't sense how hard they're pressed, though the pads can.</p>
+      <p>Upgrade path: magnetic Hall-effect switches fit the same holes and caps, and would add key velocity with no reprint.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:28px">Known limits</h3>
+  <ul class="plain">
+    <li><b>Bluetooth delay.</b> All Bluetooth speakers lag about 100–250 ms. That's fine for drums and listening, but you'll notice it when playing live, so the built-in speaker is the default.</li>
+    <li><b>Small speaker, small bass.</b> A 40 mm speaker in a 30 mm-thick case is for practice. Bluetooth gives the bigger sound.</li>
+    <li><b>Keys play at one fixed loudness.</b> See the switch decision above.</li>
+    <li><b>Untested on hardware.</b> The firmware hasn't been compiled or run on a Pico yet. The synth engine has been checked on a laptop.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="wiring" style="background:var(--panel)"><div class="wrap two">
+  <div>
+    <h2>Wiring fits on 22 pins</h2>
+    <p>The switches share a 5 × 6 matrix with one diode each, stripe toward the row. The pads and knobs share one 16-channel analog mux: channels 0–7 are the pads, 8–15 the knobs.</p>
+    <p>Everything runs on 3.3 V except the speaker amp, which takes 5 V from USB. Never feed 5 V into the knobs, pads, mux or joystick, because the Pico's analog inputs can't take it.</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Pico pins</th><th>Connects to</th></tr></thead>
+    <tbody id="pinRows"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="cad"><div class="wrap cad">
+  <img src="render.png" alt="3D render of the enclosure: slate body, eight coral pads, key and knob holes, with a white key cap, black key cap, button cap, knob cap and fit-test piece beside it." width="1160" height="940">
+  <div>
+    <h2>A parametric model you can resize</h2>
+    <p>The enclosure is a SolidCraft script in which every size is a named parameter: key spacing, wall thickness, hole sizes. Change one and the whole model and all 8 STLs rebuild.</p>
+    <p>It is 250 × 192 × 32 mm. Keys sit 16 mm apart, the closest the switches allow, which is why the enclosure just fits the printer bed.</p>
+    <p>Repo layout: <code>cad/</code> holds the model, <code>firmware/</code> the Arduino sketch and sound engine, and <code>BOM.md</code>, <code>README.md</code> and <code>GLOSSARY.md</code> the details.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">PROJEKT-MIDI build plan, December 2026. A hobby project and an original design that is only inspired by AKAI's layout.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const buy=[
+ ['1','Raspberry Pi Pico 2 W','The brain: USB MIDI, Bluetooth audio and the synth','8'],
+ ['29','MX-style linear switches (+6 spare)','25 keys and 4 buttons','10'],
+ ['29','1N4148 diodes','Stop ghost notes in the key matrix','2'],
+ ['8','FSR402 force sensors','Measure how hard each pad is hit','35'],
+ ['8','10 kΩ resistors','Pair with the FSRs','1'],
+ ['8','B10K pots, M7 bushing, 6 mm D shaft','Under the knobs','6'],
+ ['1','40 mm speaker, 8 Ω, 2–3 W','The built-in speaker','2'],
+ ['1','MAX98357A amplifier board','Drives the speaker from the Pico','4'],
+ ['1','CD74HC4067 16-channel mux','16 analog inputs from one pin','2'],
+ ['1','KY-023 thumb joystick','Pitch bend and modulation','1'],
+ ['8','M3 and M2 screws','Top to base; joystick mount','2'],
+ ['—','Hookup wire, small perfboard','Wiring','8'],
+];
+const total=buy.reduce((a,r)=>a+(+r[3]||0),0);
+document.getElementById('buyRows').innerHTML=buy.map(r=>`<tr><td class="q">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td class="n">${esc(r[3])}</td></tr>`).join('')+`<tr class="total"><td></td><td>Total</td><td></td><td class="n">≈ ${total}</td></tr>`;
+const prints=[
+ ['1','Fit test','Same as top','Flat. Print first, about 15 minutes'],
+ ['1','Top','PLA or PETG','Upside down, top face on the bed. No supports'],
+ ['1','Base','PLA or PETG','Flat, posts up'],
+ ['1','Pad sheet','TPU 95A','Web down, pads up, slow. External spool'],
+ ['15','White key cap','White PLA','Top face on the bed, 0.12 mm layers'],
+ ['10','Black key cap','Black PLA','Same as white keys'],
+ ['4','Button cap','Any','Top face on the bed'],
+ ['8','Knob cap','Any','Top face on the bed'],
+];
+document.getElementById('printRows').innerHTML=prints.map(r=>`<tr><td class="q">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+const pins=[['GP0–GP4','Switch matrix rows'],['GP5–GP10','Switch matrix columns'],['GP12–GP15','Mux channel select'],['GP26','Mux signal (pads, knobs)'],['GP27, GP28','Joystick X, Y'],['GP16–GP18','Speaker amp audio (and optional Line Out)'],['GP19','Speaker amp mute'],['5V (VBUS)','Speaker amp power only'],['3V3, GND','Power for knobs, pads, mux, joystick']];
+document.getElementById('pinRows').innerHTML=pins.map(r=>`<tr><td class="q"><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
+
+// Top view, drawn from the CAD parameters (mm). CAD y runs from the front edge backwards.
+const s=document.getElementById('layout');
+const blacks=[0,1,3,4,5,7,8,10,11,12];
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const D=192,top=56,bot=34,k=Math.min((W-4)/250,(H-top-bot)/D);
+  const ox=(W-250*k)/2,oy=top+((H-top-bot)-D*k)/2;
+  const X=x=>ox+x*k,Y=y=>oy+(D-y)*k;
+  const rect=(cx,cy,w,h,f,r=1)=>`<rect x="${X(cx-w/2)}" y="${Y(cy+h/2)}" width="${w*k}" height="${h*k}" rx="${r*k}" fill="${f}"/>`;
+  let g=`<rect x="${X(0)+6}" y="${Y(D)+8}" width="${250*k}" height="${D*k}" rx="${5*k}" fill="var(--rule)"/>`;
+  g+=`<rect x="${X(0)}" y="${Y(D)}" width="${250*k}" height="${D*k}" rx="${5*k}" fill="var(--body)"/>`;
+  g+=`<rect x="${X(0)}" y="${Y(D)}" width="${250*k}" height="${D*k}" rx="${5*k}" fill="none" stroke="var(--body2)" stroke-width="${Math.max(1,1.2*k)}"/>`;
+  for(let i=0;i<7;i++)g+=rect(121,156+4*i,26,2,'var(--body2)',1);
+  for(let i=0;i<15;i++)g+=rect(13+16*i,22,15,30,'var(--key)',1.2);
+  for(const i of blacks)g+=rect(13+16*i+8,52,10,22,'var(--keyb)',1.2);
+  for(const [x,y] of [[17,85],[37,85],[17,105],[37,105]])g+=rect(x,y,12,12,'var(--cap)',1.5);
+  g+=`<circle cx="${X(27)}" cy="${Y(138)}" r="${13*k}" fill="var(--body2)"/><circle cx="${X(27)}" cy="${Y(138)}" r="${6.5*k}" fill="var(--cap)"/>`;
+  for(let r=0;r<2;r++)for(let c=0;c<4;c++)g+=rect(70+34*c,95+34*r,30,30,'var(--coral)',2.5);
+  for(let r=0;r<4;r++)for(let c=0;c<2;c++){const x=207+22*c,y=85+22*r;g+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${8*k}" fill="var(--cap)"/><line x1="${X(x)}" y1="${Y(y)}" x2="${X(x)}" y2="${Y(y+7)}" stroke="var(--body2)" stroke-width="${Math.max(1.5,1*k)}" stroke-linecap="round"/>`;}
+  const narrow=k<1.3,lead=(x,y1,y2)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="var(--mute)" stroke-width="1"/>`;
+  // Two label rows so neighbours never collide: row A higher, row B lower.
+  const rA=top-30,rB=top-10;
+  g+=lead(X(27),rA+6,Y(151))+lead(X(172),rA+6,Y(146))+lead(X(121),rB+6,Y(181))+lead(X(229),rB+6,Y(159))+lead(X(125),Y(7),H-bot+8);
+  g+=`<text x="${X(2)}" y="${rA}" text-anchor="start">${narrow?'Joystick':'Joystick + 4 buttons'}</text>`;
+  g+=`<text x="${X(172)}" y="${rA}" text-anchor="middle">8 pads</text>`;
+  g+=`<text x="${X(121)}" y="${rB}" text-anchor="middle">Speaker</text>`;
+  g+=`<text x="${Math.min(X(229)+20,W-2)}" y="${rB}" text-anchor="end">8 knobs</text>`;
+  g+=`<text x="${X(125)}" y="${H-bot+24}" text-anchor="middle">${narrow?'25 keys':'25 keys on MX switches, 250 × 192 mm'}</text>`;
+  s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+</script>
+</body>
+</html>

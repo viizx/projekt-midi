@@ -1,0 +1,4 @@
+.DS_Store
+*.sc.bak
+/demo.wav
+firmware/test/demo.wav
