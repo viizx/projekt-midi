@@ -10,7 +10,7 @@ A 3D-printed mini MIDI Synth styled after the Teenage Engineering OP-1: a thin, 
 - **Joystick**: pitch bend left/right, modulation up
 - **4 Buttons**: Octave Down, Octave Up, Sustain, Pair
 - **40 mm Built-in Speaker** under a printed grille, with no delay; it goes quiet while a Bluetooth Speaker is connected
-- 250 × 124 mm and 22.5 mm thick (the Caps stand on top), prints on a Bambu Lab P1S, about €71 in parts mixing AliExpress and amazon.de (€123 from amazon.de alone), with links in [BOM.md](BOM.md)
+- 250 × 124 mm and 22.5 mm thick (the Caps stand on top), prints on a Bambu Lab P1S, about €71 in parts mixing AliExpress and amazon.de (€123 from amazon.de alone), plus about €66 of filament if you have none, with links in [BOM.md](BOM.md)
 
 ## Repo map
 

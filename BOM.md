@@ -30,16 +30,19 @@ Links are amazon.de listings that deliver to Croatia, checked on 4 Dec 2026. Pri
 |---|---|---|---|
 | 1 | **PCM5102A I2S DAC module with 3.5 mm jack** | Line Out for headphones or a bigger amplifier. Shares the Amp's three audio pins | [3 pcs, €10.39](https://www.amazon.de/dp/B0F7LL4S8Z) · [AliExpress, 1 pc, €3.99](https://www.aliexpress.com/item/1005010706776515.html) |
 | 1 | Velostat sheet + copper tape | Cheaper DIY replacement for the 8 FSRs, less consistent | — |
-| 1 kg | **TPU 95A filament** | For the Pad Sheet, if you don't have TPU yet | [SUNLU, €21.00](https://www.amazon.de/dp/B0BXNWK6NS) |
 
 ### Filament
 
-| Material | For | ≈ amount |
-|---|---|---|
-| PLA or PETG, light grey | Top, Base | 320 g |
-| PLA/PETG blue, green, white, orange | Knob Caps, two of each (one AMS load) | 20 g |
-| PLA/PETG white + dark grey | Key Caps (white keys white, black keys and Button Caps dark grey) | 50 g |
-| **TPU 95A**, black | Pad Sheet (+ optional feet). The P1S prints TPU from an external spool, **not through the AMS** | 40 g |
+About 430 g in six colours. Skip any spool you already have. Checked on 4 Dec 2026, same delivery terms as above. On AliExpress only the TPU is cheaper: its 1 kg PLA spools cost the same as Amazon or more, and its 8-colour packs cost the same or don't say which colours they contain.
+
+| Need | Spool | For | amazon.de order | AliExpress (cheaper) |
+|---|---|---|---|---|
+| 320 g | **PLA, light grey, matte** | Top, Base | [GEEETECH Matte PLA Light Grey, 1 kg, €14.70](https://www.amazon.de/dp/B09LM2QQZ2) | Amazon is cheaper |
+| 70 g | **PLA, small spools: white, black, sky blue, green, orange** | Key Caps (white keys white, black keys black), Button Caps black, Knob Caps two each of sky blue, neon green, white, orange (one AMS load) | [ELEGOO PLA+ 8 × 250 g, €36.75](https://www.amazon.de/dp/B0DZHR8V9V): black, white, red, dark blue, orange, yellow, sky blue, neon green | Amazon is cheaper |
+| 40 g | **TPU 95A, black** | Pad Sheet (+ optional feet). The P1S prints TPU from an external spool, **not through the AMS** | [SUNLU TPU 95A black, 1 kg, €21.00](https://www.amazon.de/dp/B0BXNWK6NS) | [250 g, pick Black, €14.54](https://www.aliexpress.com/item/1005006860861474.html). Hardness isn't listed; the Pad Sheet is tuned for 95A |
+| | **Total** | | **€72.45** | **€65.99** taking the cheaper of each |
+
+**Everything together:** €195.53 from amazon.de only, or **€136.55** taking the cheaper of each (€70.56 parts + €65.99 filament), before shipping.
 
 ### Tools you need
 Soldering iron + solder, wire stripper, flush cutters, multimeter, small screwdriver.
@@ -56,5 +59,5 @@ Every STL is in `cad/out/` (rebuild with `cad/build.sh`). Bambu Studio, 0.4 mm n
 | 1 | **Pad Sheet** | `pad-sheet.stl` | TPU 95A | Web on the bed, pads up. Slow (~3 mm³/s) |
 | 15 | **Key Cap White** | `key-cap-white.stl` | white | **Flip so the top face is on the bed**, stem up. 0.12 mm layers make the cross socket fit better |
 | 10 | **Key Cap Black** | `key-cap-black.stl` | black | Same as white |
-| 4 | **Button Cap** | `button-cap.stl` | dark grey | Same as Key Caps |
-| 8 | **Knob Cap** | `knob-cap.stl` | 2 each blue, green, white, orange | Flip so the top (with pointer groove) is on the bed |
+| 4 | **Button Cap** | `button-cap.stl` | black | Same as Key Caps |
+| 8 | **Knob Cap** | `knob-cap.stl` | 2 each sky blue, green, white, orange | Flip so the top (with pointer groove) is on the bed |

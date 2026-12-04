@@ -106,7 +106,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
         <div><b>25</b><span>keys, ±3 octaves</span></div>
         <div><b>8</b><span>pads with velocity</span></div>
         <div><b>8</b><span>knobs shaping the sound</span></div>
-        <div><b>≈ €71</b><span>in parts (€123 from amazon.de only)</span></div>
+        <div><b>≈ €71</b><span>in parts, plus ≈ €66 of filament if you have none</span></div>
       </div>
       <p class="status">Status: designed, not built yet. Printer: Bambu Lab P1S. CAD: SolidCraft.</p>
     </div>
@@ -160,7 +160,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
     <tbody id="buyRows"></tbody>
   </table></div>
   <p style="margin-top:14px;color:var(--mute)">Most listings are multi-packs, so there are spares left over. Item prices are from 4 Dec 2026 and don't include shipping: orders Amazon ships itself are free over €49, but the FSR seller charges €13.30 and delivers in January. For faster FSRs, <a href="https://www.amazon.de/dp/B074QNZDPX">this one ships from Amazon</a> (€8.10 each, so €64.80 for 8). AliExpress prices are for delivery to Croatia, take 1–3 weeks, and most of these listings ship free; on a listing with options, pick the one named in the table. The Pico 2 W and the screws are cheaper on Amazon.</p>
-  <p style="color:var(--mute)">Optional: <a href="https://www.amazon.de/dp/B0F7LL4S8Z">PCM5102A DAC, 3 pcs, €10.39</a> (or <a href="https://www.aliexpress.com/item/1005010706776515.html">1 pc on AliExpress, €3.99</a>) for a headphone or line output; <a href="https://www.amazon.de/dp/B0BXNWK6NS">SUNLU TPU 95A, 1 kg, €21.00</a> for the pad sheet; <a href="https://www.amazon.de/dp/B0DP431VXF">Pico 2 W with pre-soldered headers, €23.63</a> instead of soldering pins yourself.</p>
+  <p style="color:var(--mute)">Optional: <a href="https://www.amazon.de/dp/B0F7LL4S8Z">PCM5102A DAC, 3 pcs, €10.39</a> (or <a href="https://www.aliexpress.com/item/1005010706776515.html">1 pc on AliExpress, €3.99</a>) for a headphone or line output; <a href="https://www.amazon.de/dp/B0DP431VXF">Pico 2 W with pre-soldered headers, €23.63</a> instead of soldering pins yourself.</p>
 </div></section>
 
 <section class="band" id="print" style="background:var(--panel)"><div class="wrap">
@@ -169,6 +169,12 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
     <thead><tr><th>Qty</th><th>Part</th><th>Material</th><th>How to print</th></tr></thead>
     <tbody id="printRows"></tbody>
   </table></div>
+  <h3 style="margin-top:32px">Filament to buy, if you have none: about €66</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Need</th><th>Spool</th><th>For</th><th>amazon.de</th><th class="n">Amazon €</th><th>AliExpress</th><th class="n">AliExpress €</th></tr></thead>
+    <tbody id="spoolRows"></tbody>
+  </table></div>
+  <p style="margin-top:14px;color:var(--mute)">Six colours in all; skip any spool you already have. On AliExpress only the TPU is cheaper, and its listing doesn't state the hardness: the pad sheet is tuned for 95A. Parts and filament together come to about €137 mixing both shops, €196 on amazon.de alone.</p>
 </div></section>
 
 <section class="band" id="assemble"><div class="wrap">
@@ -283,10 +289,18 @@ const prints=[
  ['1','Base','Light grey PLA or PETG','Flat, posts up'],
  ['1','Pad sheet','Black TPU 95A','Web down, pads up, slow. External spool'],
  ['15','White key cap','White PLA','Top face on the bed, 0.12 mm layers'],
- ['10','Black key cap','Dark grey PLA','Same as white keys'],
- ['4','Button cap','Dark grey PLA','Top face on the bed'],
- ['8','Knob cap','Blue, green, white, orange PLA, 2 each','Top face on the bed; one AMS load'],
+ ['10','Black key cap','Black PLA','Same as white keys'],
+ ['4','Button cap','Black PLA','Top face on the bed'],
+ ['8','Knob cap','Sky blue, green, white, orange PLA, 2 each','Top face on the bed; one AMS load'],
 ];
+// [need, spool, for, amazon.de ASIN, amazon order, €, AliExpress item id or '' if Amazon is cheaper, AliExpress order, €]
+const spools=[
+ ['320 g','PLA, light grey, matte','Top and base','B09LM2QQZ2','GEEETECH Matte Light Grey, 1 kg',14.70,'','',0],
+ ['70 g','PLA, 8 small spools','Key, button and knob caps: white, black, sky blue, neon green, orange','B0DZHR8V9V','ELEGOO PLA+ 8 × 250 g',36.75,'','',0],
+ ['40 g','TPU 95A, black','Pad sheet','B0BXNWK6NS','SUNLU black, 1 kg',21.00,'1005006860861474','250 g, pick Black',14.54],
+];
+const sAll=spools.reduce((a,r)=>a+r[5],0),sMix=spools.reduce((a,r)=>a+(r[6]?r[8]:r[5]),0);
+document.getElementById('spoolRows').innerHTML=spools.map(r=>`<tr><td class="q">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td><a href="https://www.amazon.de/dp/${esc(r[3])}">${esc(r[4])}</a></td><td class="n">${eur(r[5])}</td><td>${r[6]?`<a href="https://www.aliexpress.com/item/${esc(r[6])}.html">${esc(r[7])}</a>`:'Amazon is cheaper'}</td><td class="n">${r[6]?eur(r[8]):''}</td></tr>`).join('')+`<tr class="total"><td></td><td>Total</td><td></td><td>amazon.de only</td><td class="n">${eur(sAll)}</td><td>Cheapest of each</td><td class="n">${eur(sMix)}</td></tr>`;
 document.getElementById('printRows').innerHTML=prints.map(r=>`<tr><td class="q">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
 const pins=[['GP0–GP4','Switch matrix rows'],['GP5–GP10','Switch matrix columns'],['GP12–GP15','Mux channel select'],['GP26','Mux signal (pads, knobs)'],['GP27, GP28','Joystick X, Y'],['GP16–GP18','Speaker amp audio (and optional Line Out)'],['GP19','Speaker amp mute'],['5V (VBUS)','Speaker amp power only'],['3V3, GND','Power for knobs, pads, mux, joystick']];
 document.getElementById('pinRows').innerHTML=pins.map(r=>`<tr><td class="q"><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
