@@ -92,6 +92,7 @@ ul.plain li{margin-bottom:8px}
 code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}.stack td.wide{display:block;text-align:left}.stack td.wide::before{display:none}}
+.guide{margin-top:40px}.guide>p{color:var(--mute)}.guide details{border-top:1px solid var(--rule)}.guide details:last-child{border-bottom:1px solid var(--rule)}.guide summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;padding:14px 0;font:600 18px/1.2 "Space Grotesk",Inter,sans-serif}.guide summary::-webkit-details-marker{display:none}.guide summary::after{content:"+";margin-left:auto;color:var(--mute);font-size:24px;font-weight:400}.guide details[open] summary::after{content:"\2212"}.guide .n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--body);color:#fff;font-size:15px}.guide .body{padding:0 0 22px 42px}.guide .body p,.guide .body li{color:var(--mute)}.guide .body b{color:var(--ink)}.guide h4{font-size:16px;margin:18px 0 8px}.guide ul,.guide ol{max-width:68ch;padding-left:22px;margin:0 0 12px}.guide li{margin-bottom:6px}.guide .scroll{margin:0 0 14px}.guide pre{background:var(--panel);padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:13px;margin:0 0 14px}.guide img{display:block;width:min(100%,560px);height:auto;border-radius:10px;margin:0 0 14px}@media(max-width:600px){.guide .body{padding-left:0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -211,6 +212,102 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
       <h3 data-n="4">Close and put the caps on</h3>
       <p>Fold the top onto the base so the pads come up through their holes, and fix it with four M3 × 8 screws from below. Press on the key, button and knob caps. Turn each pot fully left before its knob cap goes on, with the pointer at about 7 o'clock.</p></figure>
   </div>
+<!-- guide:start -->
+<div class="guide">
+  <h3>Full build guide</h3>
+  <p>Every step from bench test to closed case, including the wiring, the battery and testing each control. Open a step to read it.</p>
+  <p>Directions in this guide are as you'd play it: <b>front</b> is the Keys, <b>back</b> is the Knobs, <b>left</b> is the speaker, <b>right</b> is the wall with the USB port and the Power Switch.</p>
+  <details><summary><span class="n">0</span>Before you start</summary><div class="body">
+  <p><b>Tools:</b> soldering iron and solder, flux, wire stripper, flush cutters, multimeter, small Phillips screwdriver, hot-glue gun, tweezers.</p>
+  <p><b>Not in the BOM, and good to have:</b> double-sided foam tape (2 mm and 1 mm), Kapton or electrical tape, heat-shrink tubing, a few header pins or jumper wires for the bench test.</p>
+  <p><b>Wire colours.</b> Pick a scheme and keep to it: red for 3V3, black for GND, orange for VSYS/VBUS, and one colour each for the rows, columns and mux signals. It makes every later check much faster.</p>
+  <p><b>Measure your parts</b> with calipers when they arrive and compare them with the "MEASURE" parameters in SolidCraft: the LiPo (≤ 6 × 34 × 50 mm), the speaker depth (≤ 15 mm), the joystick frame height (≤ 13 mm). If one is bigger, change its parameter and rerun <code>cad/build.sh</code> before printing, and the fit check tells you whether it still fits.</p>
+  </div></details>
+  <details><summary><span class="n">1</span>Bench test the Pico (before printing anything)</summary><div class="body">
+  <p>The riskiest part is the firmware, so prove it before you print.</p>
+  <ol><li>Set up the Arduino IDE as in README › Firmware.</li><li>Hold BOOTSEL on the Pico, plug it into the computer, and upload the core's <b>BluetoothAudio › A2DPSource</b> example. Put a Bluetooth speaker in pairing mode: it should play.</li><li>Upload <code>firmware/midisynth/midisynth.ino</code>. The computer should list a MIDI device called <b>PROJEKT-MIDI</b>.</li><li>Tack temporary wires from the Pico to the Amp (see the Amp table in step 8) and connect the speaker to the Amp's terminal. Briefly touch GP0 to GP5 with a wire: that's the lowest C, and the speaker should play it with no delay.</li><li>Touch GP4 to GP9 (the Pair Button): it should connect to the Bluetooth speaker.</li></ol>
+  <p>Remove the temporary wires when done.</p>
+  </div></details>
+  <details><summary><span class="n">2</span>Print</summary><div class="body">
+  <ol><li><b>Fit test first</b> (<code>fit-test.stl</code>, about 15 minutes). A Switch should clip in firmly and a Pot should pass through. If not, adjust <code>mx_hole</code> / <code>knob_hole</code> and print it again.</li><li><b>Print one Key Cap and one Knob Cap.</b> The Key Cap should grip a Switch stem (tune <code>cross_l</code>, <code>cross_w</code>), and the Knob Cap should press onto a pot shaft and stay (tune <code>shaft_d</code>).</li><li><b>Print everything else</b> with the settings in <a href="#print">BOM › Print</a>: Top (upside down), Base, Pad Sheet (TPU, external spool), 15 white and 10 black Key Caps, 4 Button Caps, 8 Knob Caps.</li></ol>
+  <p>Clean any stringing out of the Switch, Pot and Pad holes with a craft knife.</p>
+  </div></details>
+  <details><summary><span class="n">3</span>Prepare the parts</summary><div class="body">
+  <p><b>Charger: lower its charge current.</b> Do this before anything else touches it. Find the small resistor marked <code>122</code> next to the TP4056 chip (on pin 2, PROG). Desolder it and solder two 10 kΩ resistors in parallel across its pads (stacked, or one on each side of the pads). This lowers charging from 1 A to about 240 mA, so a laptop USB port can run the Instrument and charge at the same time. Why: <a href="#wiring">README › Battery</a>.</p>
+  <p><b>Pots:</b> snap off the small locating tab beside each bushing with pliers. The Top has no hole for it.</p>
+  <p><b>LiPo:</b> check which lead is + with the multimeter, because cheap JST leads are not always red = +. If you cut the plug off, cut and insulate <b>one wire at a time</b> so the two leads never touch. Never bend, puncture or squeeze the cell.</p>
+  <p><b>Tin</b> every pad you will solder to (Pico, mux, Amp, charger, switch pins), so each joint later is one quick touch.</p>
+  </div></details>
+  <details><summary><span class="n">4</span>Fit the parts into the Top</summary><div class="body">
+  <ol><li><b>Switches:</b> push the 29 Switches in from the top face until they click: 25 Keys along the front, 4 Buttons at the left end of the Pad row. Turn each one so its two metal pins point toward the back.</li><li><b>Pots:</b> turn the Top over. Push the 8 Pots through the back row of holes from below, terminals facing the front (toward the Pads). Put a nut on each from the top and tighten gently: PLA cracks if you overdo it.</li><li><b>Speaker:</b> hot-glue it into the round ring under the grille (back left), cone toward the grille. Glue all the way round so it doesn't buzz.</li><li><b>Joystick:</b> screw the KY-023 board to the four posts beside the Knobs with M2 × 6 screws, so the stick comes up through its hole.</li><li><b>Power Switch:</b> hot-glue the slide switch into its pocket in the right wall, lever out through the slot. Slide it back and forth before the glue sets to check it moves freely.</li></ol>
+  </div></details>
+  <details><summary><span class="n">5</span>Wire the Switch matrix (on the Top)</summary><div class="body">
+  <p>All 29 Switches share 11 wires: 5 rows and 6 columns. Each Switch connects one row to one column through a diode, so the Pico can tell every Switch apart even when you hold chords.</p>
+  <p><b>Which Switch goes where.</b> Keys count up the scale from the lowest C, white and black together:</p>
+  <div class="scroll"><table><thead><tr><th></th><th>col 0</th><th>col 1</th><th>col 2</th><th>col 3</th><th>col 4</th><th>col 5</th></tr></thead><tbody><tr><td><b>row 0</b></td><td>C3</td><td>C♯3</td><td>D3</td><td>D♯3</td><td>E3</td><td>F3</td></tr><tr><td><b>row 1</b></td><td>F♯3</td><td>G3</td><td>G♯3</td><td>A3</td><td>A♯3</td><td>B3</td></tr><tr><td><b>row 2</b></td><td>C4</td><td>C♯4</td><td>D4</td><td>D♯4</td><td>E4</td><td>F4</td></tr><tr><td><b>row 3</b></td><td>F♯4</td><td>G4</td><td>G♯4</td><td>A4</td><td>A♯4</td><td>B4</td></tr><tr><td><b>row 4</b></td><td>C5 (top Key)</td><td>Octave Down</td><td>Octave Up</td><td>Sustain</td><td>Pair</td><td>(empty)</td></tr></tbody></table></div>
+  <p>The four Buttons are, left to right, Octave Down, Octave Up, Sustain, Pair.</p>
+  <p><b>How to wire each Switch:</b></p>
+  <ol><li><b>Diode:</b> solder a 1N4148 to the left pin of every Switch, <b>stripe (cathode) away from the Switch</b>, toward the row wire. All 29 must face the same way; one backwards diode makes that Switch dead.</li><li><b>Rows:</b> run each row wire past its Switches and solder it to the free end (stripe end) of each of their diodes.</li><li><b>Columns:</b> run each column wire to the right pin of its Switches.</li><li>Leave every row and column wire about <b>10 cm longer</b> than it needs to be, so the Top can lie open beside the Base. Label the ends (R0–R4, C0–C5) with tape.</li></ol>
+  <p>Rows and columns zig-zag between the white and black Keys. That's fine: what matters is that each Switch has one row and one column. Where a row and a column wire cross, they must stay insulated from each other.</p>
+  <p><b>Check:</b> with the multimeter in diode mode, red probe on a column end and black on a row end, pressing a Switch at that crossing should read about 0.6 V, and releasing it should read nothing.</p>
+  </div></details>
+  <details><summary><span class="n">6</span>Wire the Pots, Joystick and speaker (on the Top)</summary><div class="body">
+  <p><b>Pots.</b> Looking from above with the terminals toward you, each Pot has a left, middle and right lug.</p>
+  <ul><li>Link all the <b>left lugs</b> together with one black wire (GND).</li><li>Link all the <b>right lugs</b> together with one red wire (3V3).</li><li>Give each <b>middle lug</b> its own wire, labelled K1–K8 from left to right. These go to the mux.</li></ul>
+  <p>If a Knob later turns the wrong way, swap that Pot's left and right lugs.</p>
+  <p><b>Joystick.</b> Five pins: <b>GND</b>, <b>+5V</b>, <b>VRx</b>, <b>VRy</b>, <b>SW</b>. Solder wires to GND, +5V, VRx and VRy; leave SW free. The +5V pin gets 3.3 V, not 5 V (see step 8).</p>
+  <p><b>Speaker.</b> Two wires, long enough to reach the Amp's terminal on the Base (back middle).</p>
+  <p><b>Power Switch.</b> Two wires: one on the <b>middle</b> pin, one on <b>either outer</b> pin.</p>
+  </div></details>
+  <details><summary><span class="n">7</span>Build the perfboard</summary><div class="body">
+  <p>The perfboard sits at the front left of the Base, under the Buttons and the lowest Keys. Lay it out like the CAD model: mux across the back half, the eight 10 kΩ resistors in a row along the front.</p>
+  <ol><li><b>Rails.</b> Run one 3V3 rail and one GND rail along the board as bare wire.</li><li><b>Mux.</b> Solder the CD74HC4067 breakout on short header pins (it sits about 2.5 mm above the board). Connect <b>VCC → 3V3 rail</b>, <b>GND → GND rail</b>, <b>EN → GND rail</b> (EN must be low or the mux does nothing).</li><li><b>Resistors.</b> One 10 kΩ from each of mux <b>C0–C7</b> to the GND rail. These pull each FSR's channel down, so a Pad reads zero when nobody touches it.</li><li><b>Off-board wires to the Pico:</b> <b>SIG</b>, <b>S0</b>, <b>S1</b>, <b>S2</b>, <b>S3</b>, plus a 3V3 and a GND wire to feed the rails.</li></ol>
+  <div class="scroll"><table><thead><tr><th>Mux channel</th><th>Goes to</th></tr></thead><tbody><tr><td>C0 – C7</td><td>FSR 1–8 (Pads left to right: kick, snare, closed hat, open hat, clap, low tom, high tom, cowbell), each also through its 10 kΩ to GND</td></tr><tr><td>C8 – C15</td><td>Pot middle lugs K1–K8 (Knobs left to right: waveform, cutoff, resonance, attack, decay, sustain, release, volume)</td></tr></tbody></table></div>
+  </div></details>
+  <details><summary><span class="n">8</span>Fit the Base</summary><div class="body">
+  <ol><li><b>Pico:</b> stick it down at the back right on <b>2 mm</b> foam tape, USB port just inside the slot in the right wall. Thinner tape and the USB plug hits the Base. Solder wires straight to its pads, no header pins.</li><li><b>Perfboard:</b> front left, on foam tape.</li><li><b>Amp:</b> back middle, behind where the Pots will hang, on foam tape. Not under the speaker.</li><li><b>FSRs:</b> one on each of the 8 round posts, held with a small piece of tape, tail bent down beside the post. Solder one leg of each FSR to 3V3 and the other to its mux channel C0–C7. FSR legs melt easily: solder quickly, or use the crimp connectors many FSRs come with.</li><li><b>LiPo:</b> flat under where the right-hand Keys go, on <b>1 mm</b> foam tape. Nothing may press on it.</li><li><b>Charger:</b> beside the LiPo toward the right wall, on 1 mm foam tape, with Kapton under it.</li></ol>
+  <h4>Pico connections</h4>
+  <p>Pin numbers count the Pico's edge pads: pin 1 is GP0 next to the USB port, going down that side to pin 20, then back up the other side to pin 40 (VBUS, also next to the USB port).</p>
+  <div class="scroll"><table><thead><tr><th>Pico pin</th><th>Name</th><th>Goes to</th></tr></thead><tbody><tr><td>1, 2, 4, 5, 6</td><td>GP0 – GP4</td><td>Matrix rows R0 – R4</td></tr><tr><td>7, 9, 10, 11, 12, 14</td><td>GP5 – GP10</td><td>Matrix columns C0 – C5</td></tr><tr><td>16, 17, 19, 20</td><td>GP12 – GP15</td><td>Mux S0 – S3</td></tr><tr><td>21</td><td>GP16</td><td>Amp BCLK</td></tr><tr><td>22</td><td>GP17</td><td>Amp LRC</td></tr><tr><td>24</td><td>GP18</td><td>Amp DIN</td></tr><tr><td>25</td><td>GP19</td><td>Amp SD</td></tr><tr><td>31</td><td>GP26</td><td>Mux SIG</td></tr><tr><td>32</td><td>GP27</td><td>Joystick VRx</td></tr><tr><td>34</td><td>GP28</td><td>Joystick VRy</td></tr><tr><td>36</td><td>3V3(OUT)</td><td>Perfboard 3V3 rail, Pot right-lug wire, Joystick +5V pin</td></tr><tr><td>38</td><td>GND</td><td>Perfboard GND rail, Pot left-lug wire, Joystick GND, Amp GND, charger IN− and OUT−</td></tr><tr><td>39</td><td>VSYS</td><td>Amp VIN, and the stripe end of the 1N5817 (step 9)</td></tr><tr><td>40</td><td>VBUS</td><td>Charger IN+</td></tr></tbody></table></div>
+  <p><b>Amp:</b> VIN → VSYS, GND → GND, BCLK/LRC/DIN/SD as above, <b>GAIN left unconnected</b>. Speaker wires to the Amp's + and − screw terminal.</p>
+  <p><b>Never connect VSYS or VBUS to the Pots, FSRs, mux or Joystick.</b> The Pico's analog inputs take 3.3 V at most.</p>
+  </div></details>
+  <details><summary><span class="n">9</span>Battery wiring (leave the LiPo unconnected for now)</summary><div class="body">
+  <img src="right-side.jpg" alt="Right side" loading="lazy">
+  <pre>LiPo + / −  ── charger B+ / B−
+Pico VBUS   ── charger IN+          GND ── charger IN−
+charger OUT+ ── Power Switch middle pin
+Power Switch outer pin ── 1N5817 ──▶|── Pico VSYS   (stripe toward VSYS)
+charger OUT− ── GND</pre>
+  <ol><li>Solder IN+, IN−, OUT+ and OUT− on the charger now. <b>Leave B+ and B− empty</b> until step 11.</li><li>Solder the 1N5817 between the Power Switch wire and VSYS, stripe toward VSYS, and cover it with heat-shrink.</li></ol>
+  <p>The charger's own USB-C socket stays unused: it charges through the Pico's USB cable.</p>
+  </div></details>
+  <details><summary><span class="n">10</span>Check, flash, and test everything with the Top open</summary><div class="body">
+  <p>Lay the Top open beside the Base, wires still connected.</p>
+  <p><b>Before power, with the multimeter (continuity / resistance):</b></p>
+  <ul><li>3V3 to GND: not a short.</li><li>VSYS to GND and VBUS to GND: not a short.</li><li>Each row to each column with nothing pressed: open.</li></ul>
+  <p><b>Power up from USB</b> (LiPo still unconnected), keeping your hands off the Joystick: it learns its centre at power-on.</p>
+  <ul><li>VSYS to GND reads about 4.7–5 V, 3V3 to GND about 3.3 V.</li><li>Upload the firmware if you haven't already (hold BOOTSEL while plugging in).</li></ul>
+  <p><b>Test every control</b> in a MIDI monitor (for example the free <i>MIDI Monitor</i> app on a Mac, or any DAW):</p>
+  <div class="scroll"><table><thead><tr><th>Control</th><th>Expect</th></tr></thead><tbody><tr><td>Each Key</td><td>Note on/off, channel 1, notes 48 (lowest C) to 72, and sound from the speaker</td></tr><tr><td>Each Pad</td><td>Note on channel 10 (36, 38, 42, 46, 39, 45, 50, 56 left to right), louder when hit harder</td></tr><tr><td>Each Knob</td><td>CC 70–77, left to right; the sound changes</td></tr><tr><td>Joystick left/right</td><td>Pitch bend</td></tr><tr><td>Joystick up</td><td>CC 1 (modulation)</td></tr><tr><td>Octave Down / Up</td><td>Keys play 12 notes lower / higher</td></tr><tr><td>Sustain</td><td>CC 64; notes keep sounding while it's held</td></tr><tr><td>Pair</td><td>Connects to a Bluetooth speaker in pairing mode; the built-in speaker goes quiet</td></tr></tbody></table></div>
+  <p><b>If something is wrong:</b></p>
+  <ul><li><b>A whole row or column dead:</b> that row/column wire or its Pico pin.</li><li><b>One Switch dead:</b> its diode is backwards or a joint is cold.</li><li><b>Pressing one Key plays two notes:</b> a row or column is shorted to its neighbour.</li><li><b>A Pad always on:</b> its 10 kΩ isn't connected to GND.</li><li><b>Pads or Knobs swapped:</b> their mux channels are swapped. Swap the wires, or the order in the firmware.</li><li><b>Pitch bend goes the wrong way, or up/down bends:</b> the joystick is turned; swap VRx and VRy wires or turn the board.</li></ul>
+  </div></details>
+  <details><summary><span class="n">11</span>Connect and test the Battery</summary><div class="body">
+  <ol><li>Unplug USB and slide the Power Switch to off.</li><li>Solder the LiPo to the charger: <b>+ to B+, − to B−</b>, double-checked with the multimeter. Reversed, it destroys the charger.</li><li><b>Switch on, no USB:</b> the Instrument should start and play.</li><li><b>Plug USB in:</b> the charger's LED shows charging (usually red; blue or green when full). It plays and charges at once.</li><li><b>Switch off, USB still in:</b> it keeps running from USB and keeps charging. Unplug: it turns off.</li></ol>
+  </div></details>
+  <details><summary><span class="n">12</span>Close it up</summary><div class="body">
+  <ol><li><b>Pad Sheet:</b> lay it over the posts, each Pad resting on its FSR. Nothing holds it yet.</li><li><b>Tidy the wires:</b> bundle them with tape so none sit on the FSRs, the LiPo, or under a Switch. Fold the slack toward the back.</li><li><b>Close:</b> fold the Top onto the Base so the Pads come up through their holes and the USB port lines up with its slot. Press gently; nothing should need force. If something does, open it and find the wire in the way.</li><li><b>Screws:</b> four M3 × 8 self-tapping screws from below into the corners. Snug, not tight: they cut their own thread in PLA.</li><li><b>Caps:</b> press on the 15 white and 10 black Key Caps and the 4 Button Caps.</li><li><b>Knob Caps:</b> turn each Pot fully left first, then press its Cap on with the pointer at about 7 o'clock. Colours left to right: sky blue, green, white, orange, then the same again.</li></ol>
+  </div></details>
+  <details><summary><span class="n">13</span>Tune</summary><div class="body">
+  <p>Constants at the top of <code>firmware/midisynth/midisynth.ino</code>, changed and uploaded again over USB:</p>
+  <div class="scroll"><table><thead><tr><th>Constant</th><th>Change it when</th></tr></thead><tbody><tr><td><code>kPadOn</code> / <code>kPadOff</code></td><td>Pads trigger by themselves (raise) or need too much force (lower)</td></tr><tr><td><code>kPadMax</code></td><td>The hardest hits don't reach full Velocity (lower)</td></tr><tr><td><code>kKnobHysteresis</code></td><td>A Knob sends CCs while untouched (raise) or feels steppy (lower)</td></tr><tr><td><code>kJoyDeadzone</code></td><td>Pitch bend drifts when you let go (raise)</td></tr><tr><td><code>kBendRange</code></td><td>You want a wider or narrower bend (in semitones)</td></tr></tbody></table></div>
+  </div></details>
+  <details><summary><span class="n">+</span>Optional: Line Out</summary><div class="body">
+  <p>For headphones or a bigger amplifier, add a PCM5102A DAC board and hot-glue it inside the right wall so its 3.5 mm jack lines up with the Line Out hole. Wire its BCK, LCK and DIN in parallel with the Amp's BCLK, LRC and DIN (GP16, GP17, GP18), VIN to 3V3, GND to GND, and its SCK pin to GND.</p>
+  </div></details>
+</div>
+<!-- guide:end -->
 </div></section>
 
 <section class="band" id="decisions" style="background:var(--panel)"><div class="wrap">

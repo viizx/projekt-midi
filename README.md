@@ -19,6 +19,7 @@ A 3D-printed mini MIDI Synth styled after the Teenage Engineering OP-1: a thin, 
 |---|---|
 | [GLOSSARY.md](GLOSSARY.md) | Shared vocabulary |
 | [BOM.md](BOM.md) | What to buy and what to print |
+| [ASSEMBLY.md](ASSEMBLY.md) | Build guide, start to finish |
 | [docs/adr/](docs/adr/) | Why the big choices were made |
 | [cad/midi-synth.json](cad/midi-synth.json) | **Source of the CAD**: a SolidCraft script with every dimension as a named User Parameter |
 | [cad/assembly.py](cad/assembly.py) | Writes `cad/assembly.json`: every Part in place plus the bought parts at datasheet size, each size a User Parameter with its source |
@@ -34,7 +35,7 @@ A 3D-printed mini MIDI Synth styled after the Teenage Engineering OP-1: a thin, 
    - Wire the Amp and speaker on the breadboard and play a Key: it should sound with no delay.
 2. **Fit test.** Print `fit-test.stl` (~15 min). A Switch should clip in firmly and a Pot should pass through. Adjust `mx_hole` / `knob_hole` if not, and print Key Caps until the cross socket grips a Switch (`cross_l`, `cross_w`), and a Knob Cap until it grips a pot shaft (`shaft_d`).
 3. **Print everything** from the print table in [BOM.md](BOM.md).
-4. **Assemble and wire** ([Assembly](#assembly) and [Wiring](#wiring) below).
+4. **Assemble and wire** with [ASSEMBLY.md](ASSEMBLY.md).
 5. **Tune.** Calibration constants at the top of `midisynth.ino`: Pad thresholds, Knob hysteresis, Joystick deadzone.
 6. **Later ideas, not built yet:** play the Synth from the Host over MIDI, arpeggiator, Patch memory, Key Velocity (see [ADR 0002](docs/adr/0002-mx-switches-for-keys.md)), a battery gauge.
 
@@ -66,12 +67,7 @@ Four layers, held by four screws from below, so it opens again for repairs. Boug
 
 ![Cut through the Buttons and Pads](cad/out/section.png)
 
-| | |
-|---|---|
-| ![Step 1](cad/out/step-1-base.png) | **1. Electronics on the Base.** Stick the Pico down with 2 mm double-sided foam tape (thinner and the USB plug hits the Base), its USB port just inside the slot in the right wall. Solder wires straight to its pads, no header pins. The perfboard with the mux and the eight 10 kΩ resistors goes at the front left, under the Buttons and the lowest Keys, and the Amp at the back, in the middle, where the Knobs will be (not under the speaker, so a speaker up to 15 mm deep fits). Put one FSR on each round post with a small piece of tape. Tape the LiPo flat under where the right-hand Keys go and the charger board beside it, toward the right wall (both on 1 mm foam tape, nothing pressing on the cell). |
-| ![Step 2](cad/out/step-2-pad-sheet.png) | **2. Pad Sheet on the FSRs.** Lay the Pad Sheet over the posts so each Pad sits on its FSR. Nothing holds it yet: closing the Top clamps its edges. |
-| ![Step 3](cad/out/step-3-top-underside.png) | **3. Parts into the Top, then wire.** Clip the 29 Switches in from the top face. Turn the Top over: snap the small locating tab off each Pot, push the 8 Pots through from below with the terminals facing the front, toward the Pads and tighten their nuts on top, hot-glue the speaker into its ring under the grille, cone toward the grille, screw the Joystick to its four posts with M2 screws, and hot-glue the Power Switch into its pocket in the right wall with the lever through the slot. Then solder the matrix and wire everything as in [Wiring](#wiring), leaving about 10 cm of slack so the Top can lie open next to the Base. |
-| ![Step 4](cad/out/step-4-assembled.png) | **4. Close and put the Caps on.** Fold the Top onto the Base so the Pads come up through their holes, and fix it with four M3 × 8 screws from below. Press on the Key Caps, Button Caps and Knob Caps. Turn each Pot fully left before its Knob Cap goes on, with the pointer at about 7 o'clock. |
+**Step by step:** [ASSEMBLY.md](ASSEMBLY.md) goes from bench test to closed case: preparing parts, the matrix, the perfboard, every Pico pin, the battery, testing each control and tuning.
 
 ## Wiring
 
