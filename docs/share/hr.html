@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROJEKT-MIDI – plan izrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday maker project, shared with a friend: clear, specific, a little proud
+   IDEA the instrument's own build sheet: a true-to-scale top view, then the parts and steps
+   PICTURE top view of the Instrument drawn from the CAD numbers, labelled on the drawing
+   COLOUR white ground, printed-PLA slate body, TPU coral pads as the one accent
+   TYPE Space Grotesk headings + Inter text
+   LAYOUT laptop: title and key figures left, drawing right; phone: title, drawing, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e131c);--ink:light-dark(#141821,#e8ecf3);--mute:light-dark(#566072,#a0aabb);--rule:light-dark(#e2e6ee,#243045);--panel:light-dark(#f2f4f8,#151c29);--body:light-dark(#33466a,#3d5380);--body2:light-dark(#24324d,#2a3a5a);--cap:light-dark(#dde1e8,#c9cfda);--key:#f5f6f8;--keyb:#181b22;--coral:#ff6b4a;--coralt:light-dark(#d9431f,#ff8a6e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(36px,5vw,52px);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);font-weight:600;margin-bottom:14px;text-wrap:balance}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--coralt)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.first{display:grid;gap:28px;align-items:center}
+@media(min-width:900px){.first{grid-template-columns:minmax(0,340px) minmax(0,1fr)}}
+.lede{font-size:18px;color:var(--mute);margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:22px;border-top:1px solid var(--rule)}
+.stats div{padding:12px 0;border-bottom:1px solid var(--rule)}
+.stats b{display:block;font:600 28px/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.stats span{color:var(--mute);font-size:14px}
+.status{margin-top:18px;font-size:14px;color:var(--mute)}
+.fig{position:relative;width:100%;aspect-ratio:250/260;max-height:600px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:500 14px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--rule)}
+nav .wrap{display:flex;gap:6px 22px;overflow-x:auto;padding:12px max(5vw,16px);white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--coralt)}
+@media(max-width:900px){nav{position:static}}
+.flow{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.2fr);align-items:center;margin:8px 0 22px}
+.node{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.node b{font-family:"Space Grotesk",sans-serif;font-size:17px;display:block;margin-bottom:4px}
+.node span{color:var(--mute);font-size:14px;display:block}
+.node.brain{background:var(--body);border-color:var(--body);color:#fff}
+.node.brain span{color:#d5ddec}
+.outs{display:grid;gap:10px}
+.arrow{font-size:22px;color:var(--mute);text-align:center}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg)}}
+.listen{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--panel);border-radius:10px;padding:14px 16px}
+.listen audio{width:min(100%,380px)}
+.listen p{margin:0;font-size:15px}
+.two{display:grid;gap:28px}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;padding:16px 0;border-top:1px solid var(--rule)}
+ol.steps li::before{content:counter(s);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--body);color:#fff;display:grid;place-items:center;font:600 17px "Space Grotesk",sans-serif}
+ol.steps li.now::before{background:var(--coral)}
+ol.steps p{margin:0;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--coralt);margin-left:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mute);border-bottom:1px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.q{white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.total td{border-bottom:0;font-weight:600}
+td small{display:block;color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+.cards{display:grid;gap:16px}
+@media(min-width:760px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{border:1px solid var(--rule);border-radius:10px;padding:18px}
+.card p{color:var(--mute);margin-bottom:8px}
+.card p:last-child{margin:0}
+ul.plain{margin:0;padding-left:20px}
+ul.plain li{margin-bottom:8px}
+.cad{display:grid;gap:24px;align-items:center}
+@media(min-width:900px){.cad{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.cad img{width:100%;height:auto;display:block}
+.build{display:grid;gap:28px 24px;margin-top:28px}
+@media(min-width:760px){.build{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.build figure{margin:0}
+.build img{width:100%;height:auto;display:block;border-radius:10px;margin-bottom:12px}
+.build h3::before{content:attr(data-n);display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:var(--body);color:#fff;font-size:15px}
+.build p{color:var(--mute);margin:0}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:14px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}.stack td.wide{display:block;text-align:left}.stack td.wide::before{display:none}}
+.guide{margin-top:40px}.guide>p{color:var(--mute)}.guide details{border-top:1px solid var(--rule)}.guide details:last-child{border-bottom:1px solid var(--rule)}.guide summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;padding:14px 0;font:600 18px/1.2 "Space Grotesk",Inter,sans-serif}.guide summary::-webkit-details-marker{display:none}.guide summary::after{content:"+";margin-left:auto;color:var(--mute);font-size:24px;font-weight:400}.guide details[open] summary::after{content:"\2212"}.guide .n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--body);color:#fff;font-size:15px}.guide .body{padding:0 0 22px 42px}.guide .body p,.guide .body li{color:var(--mute)}.guide .body b{color:var(--ink)}.guide h4{font-size:16px;margin:18px 0 8px}.guide ul,.guide ol{max-width:68ch;padding-left:22px;margin:0 0 12px}.guide li{margin-bottom:6px}.guide .scroll{margin:0 0 14px}.guide pre{background:var(--panel);padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:13px;margin:0 0 14px}.guide img{display:block;width:min(100%,560px);height:auto;border-radius:10px;margin:0 0 14px}@media(max-width:600px){.guide .body{padding-left:0}}
+.lang{float:right;margin-top:6px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:4px 12px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap first">
+    <div>
+      <a class="lang" href="index.html" hreflang="en" lang="en">English</a>
+      <h1>PROJEKT-MIDI</h1>
+      <p class="lede">Mali 3D-printani synth po uzoru na Teenage Engineering OP-1: tanka svijetlosiva ploča s redom padova, redom šarenih potenciometara i bez ekrana. Svira vlastite zvukove kroz ugrađeni zvučnik ili Bluetooth zvučnik, a istovremeno šalje USB MIDI računalu.</p>
+      <div class="stats">
+        <div><b>25</b><span>tipki, ±3 oktave</span></div>
+        <div><b>8</b><span>padova osjetljivih na jačinu udarca</span></div>
+        <div><b>8</b><span>potenciometara za oblikovanje zvuka</span></div>
+        <div><b>≈ 87 €</b><span>za dijelove s baterijom, plus ≈ 66 € za filament ako ga nemaš</span></div>
+      </div>
+      <p class="status">Status: dizajnirano, još nije izrađeno. Pisač: Bambu Lab P1S. CAD: SolidCraft.</p>
+    </div>
+    <div class="fig" role="img" aria-label="Pogled odozgo na instrument, nacrtan u mjerilu na svijetlosivom kućištu: 25 tipki sprijeda; iza njih u jednom redu četiri tamna gumba i osam tamnih padova; straga okrugla rešetka zvučnika, plavi joystick i osam potenciometara u plavoj, zelenoj, bijeloj i narančastoj boji."><svg id="layout"></svg></div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#how">Kako radi</a><a href="#roadmap">Plan</a><a href="#buy">Što kupiti</a><a href="#print">Što printati</a><a href="#assemble">Sklapanje</a><a href="#decisions">Odluke</a><a href="#wiring">Ožičenje</a><a href="#cad">CAD model</a>
+</div></nav>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>Jedna mala pločica radi sve</h2>
+  <p>Raspberry Pi Pico 2 W čita sve kontrole, pokreće synth, svira kroz zvučnik i komunicira s računalom.</p>
+  <div class="flow">
+    <div class="node"><b>Kontrole</b><span>25 tipki i 4 gumba na MX prekidačima, 8 padova osjetljivih na pritisak, 8 potenciometara, 1 joystick</span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node brain"><b>Pico 2 W</b><span>Očitava kontrole, pokreće synth s 8 glasova i bubnjeve s 8 zvukova</span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="outs">
+      <div class="node"><b>Ugrađeni zvučnik</b><span>40 mm, ispod okrugle rešetke straga lijevo. Svira bez kašnjenja, odmah nakon raspakiravanja</span></div>
+      <div class="node"><b>Bluetooth zvučnik</b><span>Za jači zvuk. Pritisni Pair; ugrađeni zvučnik utihne dok je spojen</span></div>
+      <div class="node"><b>Računalo preko USB-a</b><span>Prikazuje se kao MIDI uređaj u svakom DAW-u. Ujedno ga napaja i puni ugrađenu bateriju</span></div>
+    </div>
+  </div>
+  <div class="listen">
+    <audio controls preload="none" src="demo.wav"></audio>
+    <p><b>Poslušaj.</b> Zvučni engine pokrenut na laptopu: arpeggio s kick bubnjem i hi-hatom, jednom sa svakim od 4 valna oblika.</p>
+  </div>
+</div></section>
+
+<section class="band" id="roadmap" style="background:var(--panel)"><div class="wrap two">
+  <div>
+    <h2>Provjeri elektroniku prije nego što išta printaš</h2>
+    <p>Najrizičniji dio je Bluetooth zvuk s Pica, pa se prvo testira na breadboardu. Sve nakon toga je printanje, lemljenje i podešavanje.</p>
+    <p>Kasnije ideje, još nisu napravljene: sviranje synthom s računala, arpeggiator, spremljeni zvukovi, osjetljivost tipki na jačinu pritiska i pokazivač napunjenosti baterije.</p>
+  </div>
+  <ol class="steps">
+    <li class="now"><h3>Provjeri pločicu <span class="tag">prvo</span></h3><p>Pico 2 W na breadboardu: pusti Bluetooth primjer na zvučnik, provjeri da računalo vidi MIDI uređaj i poslušaj ugrađeni zvučnik preko njegovog pojačala.</p></li>
+    <li><h3>Probni ispis</h3><p>Probni komad od 15 minuta provjerava da prekidač sjeda na mjesto i da potenciometar prolazi. Po potrebi podesi veličine rupa u SolidCraftu.</p></li>
+    <li><h3>Isprintaj sve dijelove</h3><p>Gornji dio kućišta zauzima gotovo cijelu podlogu od 256 mm. Ploča s padovima je od TPU-a, pa se printa s vanjskog koluta, a ne kroz AMS.</p></li>
+    <li><h3>Sklopi i ožiči</h3><p>Četiri sloja i četiri vijka, vidi <a href="#assemble">Sklapanje</a>. Ručno ožičeno: matrica s diodama za prekidače i jedan 16-kanalni mux za padove i potenciometre.</p></li>
+    <li><h3>Podesi</h3><p>Osjetljivost padova, izglađivanje potenciometara i mrtva zona joysticka su konstante na vrhu firmwarea.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="buy"><div class="wrap">
+  <h2>Kupi samo ono što se ne može isprintati: oko 87 € kombinirajući AliExpress i Amazon, 161 € samo na amazon.de</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Treba</th><th>Dio</th><th>Čemu služi</th><th>amazon.de</th><th class="n">Amazon €</th><th>AliExpress</th><th class="n">AliExpress €</th></tr></thead>
+    <tbody id="buyRows"></tbody>
+  </table></div>
+  <p style="margin-top:14px;color:var(--mute)">Većina ponuda su pakiranja od više komada, pa ostaje rezervnih dijelova. Cijene su od 4. 12. 2026. i ne uključuju dostavu: narudžbe koje Amazon sam šalje besplatne su iznad 49 €, ali prodavač FSR-ova naplaćuje 13,30 € i dostavlja u siječnju. Za brže FSR-ove <a href="https://www.amazon.de/dp/B074QNZDPX">ovaj se šalje s Amazona</a> (8,10 € po komadu, dakle 64,80 € za 8). AliExpress cijene su za dostavu u Hrvatsku, stižu za 1–3 tjedna, a većina ovih ponuda ima besplatnu dostavu; kod ponude s opcijama odaberi onu navedenu u tablici. Pico 2 W i vijci su jeftiniji na Amazonu.</p>
+  <p style="color:var(--mute)">Opcionalno: <a href="https://www.amazon.de/dp/B0F7LL4S8Z">PCM5102A DAC, 3 kom, 10,39 €</a> (ili <a href="https://www.aliexpress.com/item/1005010706776515.html">1 kom na AliExpressu, 3,99 €</a>) za izlaz za slušalice ili linijski izlaz; <a href="https://www.amazon.de/dp/B0DP431VXF">Pico 2 W s već zalemljenim pinovima, 23,63 €</a> ako ne želiš sam lemiti pinove.</p>
+</div></section>
+
+<section class="band" id="print" style="background:var(--panel)"><div class="wrap">
+  <h2>Sve ostalo se printa: 8 dijelova, oko 430 g filamenta</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Kom</th><th>Dio</th><th>Materijal</th><th>Kako printati</th></tr></thead>
+    <tbody id="printRows"></tbody>
+  </table></div>
+  <h3 style="margin-top:32px">Filament za kupiti, ako ga nemaš: oko 66 €</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Treba</th><th>Kolut</th><th>Za</th><th>amazon.de</th><th class="n">Amazon €</th><th>AliExpress</th><th class="n">AliExpress €</th></tr></thead>
+    <tbody id="spoolRows"></tbody>
+  </table></div>
+  <p style="margin-top:14px;color:var(--mute)">Ukupno šest boja; preskoči svaki kolut koji već imaš. Na AliExpressu je jeftiniji samo TPU, a njegova ponuda ne navodi tvrdoću: ploča s padovima je podešena za 95A. Dijelovi i filament zajedno koštaju oko 153 € kombinirajući obje trgovine, 234 € samo na amazon.de.</p>
+</div></section>
+
+<section class="band" id="assemble"><div class="wrap">
+  <div class="cad">
+    <img src="exploded.jpg" alt="Rastavljeni prikaz: dolje donji dio s Picom, eksperimentalnom pločicom, muxom, pojačalom i osam stupića za FSR-ove, zatim FSR-ovi, TPU ploča s padovima, prozirni gornji dio s potenciometrima, zvučnikom i joystickom ispod njega, 29 prekidača iznad njega i na vrhu kapice tipki, gumba i potenciometara. Četiri vijka su ispod kutova donjeg dijela." width="960" height="1200">
+    <div>
+      <h2>Sklapanje: četiri sloja i četiri vijka</h2>
+      <p>Odozdo prema gore: donji dio nosi elektroniku i stupiće za FSR-ove. Mekana ploča s padovima leži na FSR-ovima. Gornji dio drži sve prekidače i potenciometre, zvučnik i joystick. Isprintane kapice se natiskuju zadnje. Četiri vijka odozdo drže sve zajedno, pa se može ponovno otvoriti za popravke.</p>
+      <p>Bez ljepila osim za zvučnik, i ništa ne treba potpore za printanje.</p>
+      <div class="key"><span><i style="background:#7a1f27"></i>Prekidači</span><span><i style="background:#c9a227"></i>FSR-ovi</span><span><i style="background:#8a8f99"></i>Potenciometri</span><span><i style="background:#2f855a"></i>Pico 2 W</span><span><i style="background:#6b46c1"></i>Mux i pojačalo</span><span><i style="background:#b7894a"></i>Eksperimentalna pločica</span><span><i style="background:#4a90d9"></i>Otpornici 10 kΩ</span><span><i style="background:#2b6cb0"></i>Joystick</span></div>
+      <p style="margin-top:14px;font-size:14px">Kupljeni dijelovi su modelirani u veličini iz tehničke dokumentacije; žice nisu nacrtane.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:36px">Provjereno da sve stane</h3>
+  <div class="cad">
+    <img src="section.jpg" alt="Bočni presjek duž reda gumba i padova: četiri prekidača uglavljena u gornji dio s kapicama gumba na osovinama, ispod njih eksperimentalna pločica i mux, osam padova na stupićima s FSR-ovima, iza njih red potenciometara i USB utikač kroz desnu stijenku." width="1150" height="400" loading="lazy">
+    <div>
+      <p>Kupljeni dijelovi su modelirani u veličini iz dokumentacije: Pico 2 W prema crtežu Raspberry Pija, potenciometri prema crtežu KLS WH148, prekidači prema Cherryjevim MX mjerama. SolidCraftova provjera preklapanja zatim se pokreće na cijelom sklopu, s tipkama gore i sa svim tipkama pritisnutima. Ništa se ne sudara.</p>
+      <p>Provjera je otkrila dva problema, oba ispravljena: kapice potenciometara sjedile su na maticama (samo zadnjih 7 mm osovine je narebreno), a joystick je udarao u donju stranu gornjeg dijela. Redizajn u stilu OP-1 prošao je provjeru bez izmjena. Najmanji razmaci su 0,37 mm između susjednih prekidača i 0,65 mm između USB utikača i donjeg dijela.</p>
+      <p style="font-size:14px">Nije provjereno: joystick, jer za KY-023 ne postoji crtež, a visine kod prodavača variraju od 26 do 32 mm, pa izmjeri svoj. Tanko kućište prima kardanski okvir visok do 13 mm. Žice i lemni spojevi također nisu modelirani.</p>
+    </div>
+  </div>
+  <div class="build">
+    <figure><img src="assembly-step-1-base.jpg" alt="Donji dio s redom od osam okruglih stupića sa žutim FSR diskovima, zeleni Pico uz desni rub, smeđa eksperimentalna pločica s ljubičastim muxom i plavim otpornicima sprijeda lijevo, malo ljubičasto pojačalo straga u sredini, te sivoplava baterija s plavim punjačem ispod mjesta gdje dolaze desne tipke." width="980" height="660" loading="lazy">
+      <h3 data-n="1">Elektronika na donjem dijelu</h3>
+      <p>Zalijepi Pico obostranom pjenastom trakom od 2 mm (s tanjom USB utikač udara u dno), s USB priključkom tik unutar proreza u desnoj stijenci. Eksperimentalna pločica s muxom i osam otpornika od 10 kΩ ide sprijeda lijevo, ispod gumba i najnižih tipki, a pojačalo straga u sredinu, ispod mjesta gdje dolaze potenciometri, čime ostaje mjesta za zvučnik dubok do 15 mm. Stavi po jedan FSR na svaki okrugli stupić s malim komadom trake. Zalijepi bateriju ravno ispod desnih tipki, a punjač pokraj nje, tako da ništa ne pritišće ćeliju. Prvo smanji struju punjača (dva otpornika od 10 kΩ umjesto njegovog od 1,2 kΩ), inače ga laptop ne može napajati dok puni.</p></figure>
+    <figure><img src="assembly-step-2-pad-sheet.jpg" alt="Crna TPU ploča s padovima položena preko reda stupića, svaki od osam padova leži na FSR-u." width="980" height="660" loading="lazy">
+      <h3 data-n="2">Ploča s padovima na FSR-ove</h3>
+      <p>Položi TPU ploču s padovima preko stupića tako da svaki pad sjedne na svoj FSR. Još je ništa ne drži: zatvaranje gornjeg dijela stegne joj rubove.</p></figure>
+    <figure><img src="assembly-step-3-top-underside.jpg" alt="Gornji dio odozdo: crvena kućišta prekidača sprijeda, osam otvora za padove u redu, osam okruglih potenciometara straga, okrugli zvučnik i plava pločica joysticka u stražnjem lijevom kutu." width="980" height="660" loading="lazy">
+      <h3 data-n="3">Dijelovi u gornji dio, zatim ožičenje</h3>
+      <p>Uglavi 29 prekidača s gornje strane. Okreni gornji dio: odlomi mali zubac za pozicioniranje sa svakog potenciometra, provuci 8 potenciometara odozdo s nožicama okrenutima prema naprijed, prema padovima, i zategni im matice s gornje strane, zalijepi zvučnik vrućim ljepilom u njegov prsten ispod rešetke, membranom prema rešetki, pričvrsti joystick na njegova četiri stupića M2 vijcima, i zalijepi prekidač napajanja vrućim ljepilom u njegov džep u desnoj stijenci, s ručicom kroz prorez. Zatim zalemi matricu prekidača i spoji sve na Pico kao u <a href="#wiring">Ožičenju</a>, ostavljajući oko 10 cm viška žice da gornji dio može ležati otvoren pokraj donjeg.</p></figure>
+    <figure><img src="assembly-step-4-assembled.jpg" alt="Gotov instrument: svijetlosiva ploča s bijelim i tamnim tipkama, četiri tamna gumba i osam tamnih padova u jednom redu, okrugla rešetka zvučnika, plavi joystick i osam potenciometara u plavoj, zelenoj, bijeloj i narančastoj boji." width="980" height="660" loading="lazy">
+      <h3 data-n="4">Zatvori i stavi kapice</h3>
+      <p>Preklopi gornji dio na donji tako da padovi izađu kroz svoje rupe i pričvrsti ga s četiri vijka M3 × 8 odozdo. Natisni kapice tipki, gumba i potenciometara. Okreni svaki potenciometar do kraja ulijevo prije nego što natisneš kapicu, s oznakom na otprilike 7 sati.</p></figure>
+  </div>
+<div class="guide">
+  <h3>Cijele upute za izradu</h3>
+  <p>Svaki korak od testa na stolu do zatvorenog kućišta, uključujući ožičenje, bateriju i testiranje svake kontrole. Otvori korak da ga pročitaš.</p>
+  <p>Smjerovi u ovim uputama su kao kad sviraš: <b>naprijed</b> su tipke, <b>straga</b> su potenciometri, <b>lijevo</b> je zvučnik, <b>desno</b> je stijenka s USB priključkom i prekidačem napajanja.</p>
+  <details><summary><span class="n">0</span>Prije početka</summary><div class="body">
+  <p><b>Alat:</b> lemilica i tinol, flux, kliješta za skidanje izolacije, bočna kliješta, multimetar, mali križni odvijač, pištolj za vruće ljepilo, pinceta.</p>
+  <p><b>Nije u popisu dijelova, a dobro je imati:</b> obostranu pjenastu traku (2 mm i 1 mm), Kapton ili izolir traku, termoskupljajuće cijevi, nekoliko pinova ili kratkospojnih žica za test na stolu.</p>
+  <p><b>Boje žica.</b> Odaberi shemu i drži je se: crvena za 3V3, crna za GND, narančasta za VSYS/VBUS, i po jedna boja za redove, stupce i signale muxa. Svaka kasnija provjera ide puno brže.</p>
+  <p><b>Izmjeri dijelove</b> pomičnom mjerkom kad stignu i usporedi ih s parametrima označenima "MEASURE" u SolidCraftu: LiPo (≤ 6 × 34 × 50 mm), dubina zvučnika (≤ 15 mm), visina okvira joysticka (≤ 13 mm). Ako je nešto veće, promijeni taj parametar i ponovno pokreni <code>cad/build.sh</code> prije printanja, a provjera dosjeda reći će ti stane li još.</p>
+  </div></details>
+  <details><summary><span class="n">1</span>Testiraj Pico na stolu (prije bilo kakvog printanja)</summary><div class="body">
+  <p>Najrizičniji dio je firmware, pa ga provjeri prije nego što printaš.</p>
+  <ol><li>Postavi Arduino IDE kao u README › Firmware.</li><li>Drži BOOTSEL na Picu, uključi ga u računalo i učitaj primjer <b>BluetoothAudio › A2DPSource</b> iz jezgre. Stavi Bluetooth zvučnik u način uparivanja: trebao bi svirati.</li><li>Učitaj <code>firmware/midisynth/midisynth.ino</code>. Računalo bi trebalo prikazati MIDI uređaj naziva <b>PROJEKT-MIDI</b>.</li><li>Privremeno zalemi žice od Pica do pojačala (vidi tablicu pojačala u koraku 8) i spoji zvučnik na stezaljku pojačala. Žicom nakratko spoji GP0 i GP5: to je najniži C, i zvučnik bi ga trebao odsvirati bez kašnjenja.</li><li>Spoji GP4 i GP9 (gumb Pair): trebao bi se spojiti na Bluetooth zvučnik.</li></ol>
+  <p>Kad završiš, ukloni privremene žice.</p>
+  </div></details>
+  <details><summary><span class="n">2</span>Printanje</summary><div class="body">
+  <ol><li><b>Prvo probni ispis</b> (<code>fit-test.stl</code>, oko 15 minuta). Prekidač bi trebao čvrsto sjesti, a potenciometar proći. Ako ne, podesi <code>mx_hole</code> / <code>knob_hole</code> i isprintaj ponovno.</li><li><b>Isprintaj jednu kapicu tipke i jednu kapicu potenciometra.</b> Kapica tipke treba čvrsto držati osovinu prekidača (podesi <code>cross_l</code>, <code>cross_w</code>), a kapica potenciometra se treba natisnuti na osovinu i ostati (podesi <code>shaft_d</code>).</li><li><b>Isprintaj sve ostalo</b> s postavkama iz <a href="#print">Što printati</a>: gornji dio (naopako), donji dio, ploču s padovima (TPU, vanjski kolut), 15 bijelih i 10 crnih kapica tipki, 4 kapice gumba, 8 kapica potenciometara.</li></ol>
+  <p>Očisti niti iz rupa za prekidače, potenciometre i padove skalpelom.</p>
+  </div></details>
+  <details><summary><span class="n">3</span>Pripremi dijelove</summary><div class="body">
+  <p><b>Punjač: smanji struju punjenja.</b> Napravi to prije svega ostalog. Pronađi mali otpornik s oznakom <code>122</code> pokraj čipa TP4056 (na pinu 2, PROG). Odlemi ga i zalemi dva otpornika od 10 kΩ paralelno preko njegovih kontakata (jedan na drugi, ili po jedan sa svake strane kontakata). To smanjuje punjenje s 1 A na oko 240 mA, pa USB priključak laptopa može istovremeno pokretati instrument i puniti ga. Zašto: <a href="#wiring">Ožičenje</a>.</p>
+  <p><b>Potenciometri:</b> kliještima odlomi mali zubac za pozicioniranje pokraj svakog navoja. Gornji dio nema rupu za njega.</p>
+  <p><b>LiPo:</b> multimetrom provjeri koja je žica +, jer kod jeftinih JST kabela crvena nije uvijek +. Ako odrežeš utikač, reži i izoliraj <b>jednu po jednu žicu</b> da se dvije žice nikad ne dodirnu. Nikad ne savijaj, buši ili stišći ćeliju.</p>
+  <p><b>Pokositri</b> svaki kontakt na koji ćeš lemiti (Pico, mux, pojačalo, punjač, pinovi prekidača), da je svaki spoj kasnije samo jedan brzi dodir.</p>
+  </div></details>
+  <details><summary><span class="n">4</span>Ugradi dijelove u gornji dio</summary><div class="body">
+  <ol><li><b>Prekidači:</b> utisni 29 prekidača s gornje strane dok ne kliknu: 25 tipki sprijeda, 4 gumba na lijevom kraju reda padova. Okreni svaki tako da mu dva metalna pina gledaju prema straga.</li><li><b>Potenciometri:</b> okreni gornji dio. Provuci 8 potenciometara odozdo kroz stražnji red rupa, s nožicama prema naprijed (prema padovima). Stavi maticu na svaki s gornje strane i lagano zategni: PLA pukne ako pretjeraš.</li><li><b>Zvučnik:</b> zalijepi ga vrućim ljepilom u okrugli prsten ispod rešetke (straga lijevo), membranom prema rešetki. Lijepi cijelim obodom da ne zuji.</li><li><b>Joystick:</b> pričvrsti pločicu KY-023 na četiri stupića pokraj potenciometara vijcima M2 × 6, tako da palica izlazi kroz svoju rupu.</li><li><b>Prekidač napajanja:</b> zalijepi klizni prekidač vrućim ljepilom u njegov džep u desnoj stijenci, s ručicom kroz prorez. Pomakni ga naprijed-natrag prije nego što se ljepilo stvrdne da provjeriš da se slobodno miče.</li></ol>
+  </div></details>
+  <details><summary><span class="n">5</span>Ožiči matricu prekidača (na gornjem dijelu)</summary><div class="body">
+  <p>Svih 29 prekidača dijeli 11 žica: 5 redova i 6 stupaca. Svaki prekidač spaja jedan red s jednim stupcem preko diode, pa Pico razlikuje svaki prekidač čak i kad držiš akorde.</p>
+  <p><b>Koji prekidač ide kamo.</b> Tipke se broje uzlazno po ljestvici od najnižeg C, bijele i crne zajedno:</p>
+  <div class="scroll"><table><thead><tr><th></th><th>stupac 0</th><th>stupac 1</th><th>stupac 2</th><th>stupac 3</th><th>stupac 4</th><th>stupac 5</th></tr></thead><tbody><tr><td><b>red 0</b></td><td>C3</td><td>C♯3</td><td>D3</td><td>D♯3</td><td>E3</td><td>F3</td></tr><tr><td><b>red 1</b></td><td>F♯3</td><td>G3</td><td>G♯3</td><td>A3</td><td>A♯3</td><td>H3</td></tr><tr><td><b>red 2</b></td><td>C4</td><td>C♯4</td><td>D4</td><td>D♯4</td><td>E4</td><td>F4</td></tr><tr><td><b>red 3</b></td><td>F♯4</td><td>G4</td><td>G♯4</td><td>A4</td><td>A♯4</td><td>H4</td></tr><tr><td><b>red 4</b></td><td>C5 (najviša tipka)</td><td>Oktava dolje</td><td>Oktava gore</td><td>Sustain</td><td>Pair</td><td>(prazno)</td></tr></tbody></table></div>
+  <p>Četiri gumba su, slijeva nadesno: Oktava dolje, Oktava gore, Sustain, Pair.</p>
+  <p><b>Kako ožičiti svaki prekidač:</b></p>
+  <ol><li><b>Dioda:</b> zalemi 1N4148 na lijevi pin svakog prekidača, <b>s prugom (katodom) dalje od prekidača</b>, prema žici reda. Svih 29 moraju biti okrenute isto; jedna obrnuta dioda znači da taj prekidač ne radi.</li><li><b>Redovi:</b> provuci žicu svakog reda pokraj njegovih prekidača i zalemi je na slobodni kraj (kraj s prugom) svake njihove diode.</li><li><b>Stupci:</b> spoji žicu svakog stupca na desni pin njegovih prekidača.</li><li>Ostavi svaku žicu reda i stupca oko <b>10 cm dužu</b> nego što treba, da gornji dio može ležati otvoren pokraj donjeg. Označi krajeve (R0–R4, C0–C5) trakom.</li></ol>
+  <p>Redovi i stupci idu cik-cak između bijelih i crnih tipki. To je u redu: važno je samo da svaki prekidač ima jedan red i jedan stupac. Gdje se žica reda i stupca križaju, moraju ostati izolirane jedna od druge.</p>
+  <p><b>Provjera:</b> s multimetrom u načinu za diode, crvena sonda na kraju stupca i crna na kraju reda, pritisak na prekidač na tom sjecištu treba pokazati oko 0,6 V, a otpuštanje ništa.</p>
+  </div></details>
+  <details><summary><span class="n">6</span>Ožiči potenciometre, joystick i zvučnik (na gornjem dijelu)</summary><div class="body">
+  <p><b>Potenciometri.</b> Gledano odozgo s nožicama prema tebi, svaki potenciometar ima lijevu, srednju i desnu nožicu.</p>
+  <ul><li>Spoji sve <b>lijeve nožice</b> jednom crnom žicom (GND).</li><li>Spoji sve <b>desne nožice</b> jednom crvenom žicom (3V3).</li><li>Svakoj <b>srednjoj nožici</b> daj vlastitu žicu, označenu K1–K8 slijeva nadesno. One idu na mux.</li></ul>
+  <p>Ako se potenciometar kasnije okreće u krivom smjeru, zamijeni mu lijevu i desnu nožicu.</p>
+  <p><b>Joystick.</b> Pet pinova: <b>GND</b>, <b>+5V</b>, <b>VRx</b>, <b>VRy</b>, <b>SW</b>. Zalemi žice na GND, +5V, VRx i VRy; SW ostavi slobodan. Pin +5V dobiva 3,3 V, ne 5 V (vidi korak 8).</p>
+  <p><b>Zvučnik.</b> Dvije žice, dovoljno duge da dosegnu stezaljku pojačala na donjem dijelu (straga u sredini).</p>
+  <p><b>Prekidač napajanja.</b> Dvije žice: jedna na <b>srednji</b> pin, jedna na <b>bilo koji vanjski</b> pin.</p>
+  </div></details>
+  <details><summary><span class="n">7</span>Složi eksperimentalnu pločicu</summary><div class="body">
+  <p>Eksperimentalna pločica je sprijeda lijevo na donjem dijelu, ispod gumba i najnižih tipki. Rasporedi je kao u CAD modelu: mux preko stražnje polovice, osam otpornika od 10 kΩ u redu sprijeda.</p>
+  <ol><li><b>Sabirnice.</b> Provuci jednu 3V3 i jednu GND sabirnicu duž pločice od gole žice.</li><li><b>Mux.</b> Zalemi CD74HC4067 pločicu na kratke pinove (sjedi oko 2,5 mm iznad pločice). Spoji <b>VCC → 3V3 sabirnica</b>, <b>GND → GND sabirnica</b>, <b>EN → GND sabirnica</b> (EN mora biti nisko, inače mux ne radi ništa).</li><li><b>Otpornici.</b> Po jedan od 10 kΩ sa svakog od muxovih <b>C0–C7</b> na GND sabirnicu. Oni povlače kanal svakog FSR-a prema nuli, pa pad pokazuje nulu kad ga nitko ne dira.</li><li><b>Žice s pločice prema Picu:</b> <b>SIG</b>, <b>S0</b>, <b>S1</b>, <b>S2</b>, <b>S3</b>, plus jedna 3V3 i jedna GND žica za napajanje sabirnica.</li></ol>
+  <div class="scroll"><table><thead><tr><th>Kanal muxa</th><th>Spaja se na</th></tr></thead><tbody><tr><td>C0 – C7</td><td>FSR 1–8 (padovi slijeva nadesno: kick, snare, zatvoreni hi-hat, otvoreni hi-hat, pljesak, niski tom, visoki tom, kravlje zvono), svaki i preko svog otpornika od 10 kΩ na GND</td></tr><tr><td>C8 – C15</td><td>Srednje nožice potenciometara K1–K8 (slijeva nadesno: valni oblik, cutoff, rezonancija, attack, decay, sustain, release, glasnoća)</td></tr></tbody></table></div>
+  </div></details>
+  <details><summary><span class="n">8</span>Ugradi dijelove u donji dio</summary><div class="body">
+  <ol><li><b>Pico:</b> zalijepi ga straga desno na pjenastu traku od <b>2 mm</b>, s USB priključkom tik unutar proreza u desnoj stijenci. S tanjom trakom USB utikač udara u dno. Lemi žice izravno na njegove kontakte, bez pinova.</li><li><b>Eksperimentalna pločica:</b> sprijeda lijevo, na pjenastoj traci.</li><li><b>Pojačalo:</b> straga u sredini, iza mjesta gdje će visjeti potenciometri, na pjenastoj traci. Ne ispod zvučnika.</li><li><b>FSR-ovi:</b> po jedan na svaki od 8 okruglih stupića, pričvršćen malim komadom trake, s repom savijenim prema dolje uz stupić. Zalemi jednu nožicu svakog FSR-a na 3V3, a drugu na njegov kanal muxa C0–C7. Nožice FSR-a se lako tope: lemi brzo ili koristi konektore koje mnogi FSR-ovi imaju u paketu.</li><li><b>LiPo:</b> ravno ispod mjesta gdje dolaze desne tipke, na pjenastoj traci od <b>1 mm</b>. Ništa ga ne smije pritiskati.</li><li><b>Punjač:</b> pokraj LiPo baterije prema desnoj stijenci, na pjenastoj traci od 1 mm, s Kapton trakom ispod.</li></ol>
+  <h4>Spojevi na Pico</h4>
+  <p>Brojevi pinova broje rubne kontakte Pica: pin 1 je GP0 uz USB priključak, broji se niz tu stranu do pina 20, pa natrag gore drugom stranom do pina 40 (VBUS, također uz USB priključak).</p>
+  <div class="scroll"><table><thead><tr><th>Pin na Picu</th><th>Naziv</th><th>Spaja se na</th></tr></thead><tbody><tr><td>1, 2, 4, 5, 6</td><td>GP0 – GP4</td><td>Redovi matrice R0 – R4</td></tr><tr><td>7, 9, 10, 11, 12, 14</td><td>GP5 – GP10</td><td>Stupci matrice C0 – C5</td></tr><tr><td>16, 17, 19, 20</td><td>GP12 – GP15</td><td>Mux S0 – S3</td></tr><tr><td>21</td><td>GP16</td><td>Pojačalo BCLK</td></tr><tr><td>22</td><td>GP17</td><td>Pojačalo LRC</td></tr><tr><td>24</td><td>GP18</td><td>Pojačalo DIN</td></tr><tr><td>25</td><td>GP19</td><td>Pojačalo SD</td></tr><tr><td>31</td><td>GP26</td><td>Mux SIG</td></tr><tr><td>32</td><td>GP27</td><td>Joystick VRx</td></tr><tr><td>34</td><td>GP28</td><td>Joystick VRy</td></tr><tr><td>36</td><td>3V3(OUT)</td><td>3V3 sabirnica na pločici, žica desnih nožica potenciometara, pin +5V joysticka</td></tr><tr><td>38</td><td>GND</td><td>GND sabirnica na pločici, žica lijevih nožica potenciometara, GND joysticka, GND pojačala, IN− i OUT− punjača</td></tr><tr><td>39</td><td>VSYS</td><td>VIN pojačala i kraj diode 1N5817 s prugom (korak 9)</td></tr><tr><td>40</td><td>VBUS</td><td>IN+ punjača</td></tr></tbody></table></div>
+  <p><b>Pojačalo:</b> VIN → VSYS, GND → GND, BCLK/LRC/DIN/SD kao gore, <b>GAIN ostaje nespojen</b>. Žice zvučnika na + i − stezaljku pojačala.</p>
+  <p><b>Nikad ne spajaj VSYS ili VBUS na potenciometre, FSR-ove, mux ili joystick.</b> Analogni ulazi Pica podnose najviše 3,3 V.</p>
+  </div></details>
+  <details><summary><span class="n">9</span>Ožičenje baterije (LiPo zasad ostavi nespojen)</summary><div class="body">
+  <img src="right-side.jpg" alt="Desna strana" loading="lazy">
+  <pre>LiPo + / −  ── punjač B+ / B−
+Pico VBUS   ── punjač IN+           GND ── punjač IN−
+punjač OUT+ ── srednji pin prekidača napajanja
+vanjski pin prekidača ── 1N5817 ──▶|── Pico VSYS   (pruga prema VSYS)
+punjač OUT− ── GND</pre>
+  <ol><li>Sada zalemi IN+, IN−, OUT+ i OUT− na punjaču. <b>B+ i B− ostavi prazne</b> do koraka 11.</li><li>Zalemi 1N5817 između žice prekidača napajanja i VSYS, s prugom prema VSYS, i prekrij je termoskupljajućom cijevi.</li></ol>
+  <p>Punjačev vlastiti USB-C priključak ostaje neiskorišten: puni se preko USB kabela Pica.</p>
+  </div></details>
+  <details><summary><span class="n">10</span>Provjeri, učitaj firmware i testiraj sve s otvorenim gornjim dijelom</summary><div class="body">
+  <p>Položi gornji dio otvoren pokraj donjeg, sa svim žicama spojenima.</p>
+  <p><b>Prije napajanja, multimetrom (provodnost / otpor):</b></p>
+  <ul><li>3V3 prema GND: nije kratki spoj.</li><li>VSYS prema GND i VBUS prema GND: nije kratki spoj.</li><li>Svaki red prema svakom stupcu dok ništa nije pritisnuto: otvoreno.</li></ul>
+  <p><b>Uključi preko USB-a</b> (LiPo još nespojen) i ne diraj joystick: on pri uključivanju uči svoj središnji položaj.</p>
+  <ul><li>VSYS prema GND pokazuje oko 4,7–5 V, 3V3 prema GND oko 3,3 V.</li><li>Učitaj firmware ako već nisi (drži BOOTSEL dok ga uključuješ).</li></ul>
+  <p><b>Testiraj svaku kontrolu</b> u MIDI monitoru (na primjer besplatna aplikacija <i>MIDI Monitor</i> na Macu ili bilo koji DAW):</p>
+  <div class="scroll"><table><thead><tr><th>Kontrola</th><th>Očekuj</th></tr></thead><tbody><tr><td>Svaka tipka</td><td>Note on/off, kanal 1, note od 48 (najniži C) do 72, i zvuk iz zvučnika</td></tr><tr><td>Svaki pad</td><td>Note on na kanalu 10 (36, 38, 42, 46, 39, 45, 50, 56 slijeva nadesno), glasnije što jače udariš</td></tr><tr><td>Svaki potenciometar</td><td>CC 70–77, slijeva nadesno; zvuk se mijenja</td></tr><tr><td>Joystick lijevo/desno</td><td>Pitch bend</td></tr><tr><td>Joystick gore</td><td>CC 1 (modulacija)</td></tr><tr><td>Oktava dolje / gore</td><td>Tipke sviraju 12 nota niže / više</td></tr><tr><td>Sustain</td><td>CC 64; note zvuče dok ga držiš</td></tr><tr><td>Pair</td><td>Spaja se na Bluetooth zvučnik u načinu uparivanja; ugrađeni zvučnik utihne</td></tr></tbody></table></div>
+  <p><b>Ako nešto ne radi:</b></p>
+  <ul><li><b>Cijeli red ili stupac ne radi:</b> žica tog reda/stupca ili njegov pin na Picu.</li><li><b>Jedan prekidač ne radi:</b> dioda mu je obrnuta ili je spoj hladan.</li><li><b>Jedna tipka svira dvije note:</b> red ili stupac je u kratkom spoju sa susjednim.</li><li><b>Pad je stalno uključen:</b> njegov otpornik od 10 kΩ nije spojen na GND.</li><li><b>Padovi ili potenciometri su zamijenjeni:</b> zamijenjeni su im kanali muxa. Zamijeni žice ili redoslijed u firmwareu.</li><li><b>Pitch bend ide u krivom smjeru ili ga radi gore/dolje:</b> joystick je zakrenut; zamijeni žice VRx i VRy ili okreni pločicu.</li></ul>
+  </div></details>
+  <details><summary><span class="n">11</span>Spoji i testiraj bateriju</summary><div class="body">
+  <ol><li>Isključi USB i pomakni prekidač napajanja na isključeno.</li><li>Zalemi LiPo na punjač: <b>+ na B+, − na B−</b>, dvaput provjereno multimetrom. Obrnuto spajanje uništava punjač.</li><li><b>Uključeno, bez USB-a:</b> instrument bi se trebao pokrenuti i svirati.</li><li><b>Uključi USB:</b> LED na punjaču pokazuje punjenje (obično crvena; plava ili zelena kad je puna). Istovremeno svira i puni se.</li><li><b>Isključeno, USB i dalje uključen:</b> nastavlja raditi s USB-a i puniti se. Iskopčaj USB: gasi se.</li></ol>
+  </div></details>
+  <details><summary><span class="n">12</span>Zatvori kućište</summary><div class="body">
+  <ol><li><b>Ploča s padovima:</b> položi je preko stupića, svaki pad na svoj FSR. Još je ništa ne drži.</li><li><b>Posloži žice:</b> poveži ih trakom tako da nijedna ne leži na FSR-ovima, na LiPo bateriji ili ispod prekidača. Višak savij prema straga.</li><li><b>Zatvori:</b> preklopi gornji dio na donji tako da padovi izađu kroz svoje rupe, a USB priključak se poravna sa svojim prorezom. Pritišći nježno; ništa ne bi trebalo ići na silu. Ako ide, otvori i pronađi žicu koja smeta.</li><li><b>Vijci:</b> četiri samourezna vijka M3 × 8 odozdo u kutove. Čvrsto, ali ne prejako: sami urezuju navoj u PLA.</li><li><b>Kapice:</b> natisni 15 bijelih i 10 crnih kapica tipki i 4 kapice gumba.</li><li><b>Kapice potenciometara:</b> prvo okreni svaki potenciometar do kraja ulijevo, zatim natisni kapicu s oznakom na otprilike 7 sati. Boje slijeva nadesno: nebeskoplava, zelena, bijela, narančasta, pa isto ponovno.</li></ol>
+  </div></details>
+  <details><summary><span class="n">13</span>Podešavanje</summary><div class="body">
+  <p>Konstante na vrhu <code>firmware/midisynth/midisynth.ino</code>, promijeni ih i ponovno učitaj preko USB-a:</p>
+  <div class="scroll"><table><thead><tr><th>Konstanta</th><th>Promijeni kad</th></tr></thead><tbody><tr><td><code>kPadOn</code> / <code>kPadOff</code></td><td>Padovi se okidaju sami od sebe (povećaj) ili trebaju previše sile (smanji)</td></tr><tr><td><code>kPadMax</code></td><td>Najjači udarci ne dosežu punu jačinu (smanji)</td></tr><tr><td><code>kKnobHysteresis</code></td><td>Potenciometar šalje CC poruke i kad ga ne diraš (povećaj) ili se mijenja u skokovima (smanji)</td></tr><tr><td><code>kJoyDeadzone</code></td><td>Pitch bend klizi kad pustiš joystick (povećaj)</td></tr><tr><td><code>kBendRange</code></td><td>Želiš širi ili uži bend (u polutonovima)</td></tr></tbody></table></div>
+  </div></details>
+  <details><summary><span class="n">+</span>Opcionalno: linijski izlaz</summary><div class="body">
+  <p>Za slušalice ili veće pojačalo dodaj pločicu PCM5102A DAC i zalijepi je vrućim ljepilom s unutarnje strane desne stijenke tako da se njezin 3,5 mm priključak poravna s rupom za linijski izlaz. Spoji njezine BCK, LCK i DIN paralelno s BCLK, LRC i DIN pojačala (GP16, GP17, GP18), VIN na 3V3, GND na GND, a njezin pin SCK na GND.</p>
+  </div></details>
+</div>
+</div></section>
+
+<section class="band" id="decisions" style="background:var(--panel)"><div class="wrap">
+  <h2>Dvije odluke oblikuju izradu</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Jedan Pico 2 W umjesto ESP32</h3>
+      <p>Bluetooth zvučnici trebaju klasični Bluetooth zvuk (A2DP). ESP32-S3 ima samo Bluetooth Low Energy. Originalni ESP32 ima pravi Bluetooth, ali nema USB, pa ne može biti USB MIDI uređaj. Pico 2 W radi oboje za oko 8 €.</p>
+      <p>Rezervni plan ako Bluetooth zvuk s Pica razočara: zadrži Pico za USB i kontrole, a dodaj ESP32 za zvuk.</p>
+    </div>
+    <div class="card">
+      <h3>Prekidači za tipkovnice ispod isprintanih kapica</h3>
+      <p>MX prekidači koštaju oko 0,30 € po komadu, imaju 4 mm hoda i uglave se izravno u isprintani gornji dio. Mana je što tipke ne osjete koliko jako su pritisnute, ali padovi osjete.</p>
+      <p>Mogućnost nadogradnje: magnetski Hallovi prekidači stanu u iste rupe i kapice, i dodali bi osjetljivost tipki bez ponovnog printanja.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:28px">Poznata ograničenja</h3>
+  <ul class="plain">
+    <li><b>Bluetooth kašnjenje.</b> Svi Bluetooth zvučnici kasne oko 100–250 ms. To je u redu za bubnjeve i slušanje, ali primijetit ćeš ga kad sviraš uživo, pa je ugrađeni zvučnik zadani.</li>
+    <li><b>Mali zvučnik, malo basa.</b> Zvučnik od 40 mm u kućištu debelom 22 mm je za vježbanje. Bluetooth daje jači zvuk.</li>
+    <li><b>Tipke sviraju uvijek istom jačinom.</b> Vidi odluku o prekidačima iznad.</li>
+    <li><b>Trajanje baterije je procjena.</b> Otprilike 6–10 sati, uz očekivanu prosječnu potrošnju od 100–150 mA; ništa još nije izmjereno i nema pokazivača napunjenosti.</li>
+    <li><b>Nije testirano na hardveru.</b> Firmware još nije kompajliran niti pokrenut na Picu. Zvučni engine je provjeren na laptopu.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="wiring"><div class="wrap two">
+  <div>
+    <h2>Ožičenje stane na 22 pina</h2>
+    <p>Prekidači dijele matricu 5 × 6 s jednom diodom svaki, s prugom prema redu. Padovi i potenciometri dijele jedan 16-kanalni analogni mux: kanali 0–7 su padovi, 8–15 potenciometri.</p>
+    <p>Sve radi na 3,3 V osim pojačala zvučnika i punjača baterije, koji dobivaju izravno napajanje s USB-a ili baterije. Nikad to ne dovodi na potenciometre, padove, mux ili joystick, jer analogni ulazi Pica to ne podnose. Baterija se spaja preko diode, kao u tehničkoj dokumentaciji Raspberry Pija, pa se USB i baterija nikad ne napajaju međusobno; s uključenim USB-om radi s USB-a i puni se.</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Pinovi Pica</th><th>Spaja se na</th></tr></thead>
+    <tbody id="pinRows"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="cad" style="background:var(--panel)"><div class="wrap cad">
+  <img src="render.png" alt="3D prikaz kućišta: tanka zaobljena ploča s rupama za tipke, gumbe, padove i potenciometre, okruglom rešetkom zvučnika i otvorom za joystick, a pokraj nje bijela i crna kapica tipke, kapica gumba, kapica potenciometra i probni ispis." width="860" height="440">
+  <div>
+    <h2>Parametarski model kojem možeš mijenjati veličinu</h2>
+    <p>Kućište je SolidCraft skripta u kojoj je svaka mjera imenovani parametar: razmak tipki, debljina stijenki, veličine rupa. Promijeni jednu i cijeli model i svih 8 STL datoteka se ponovno generiraju.</p>
+    <p>Dimenzije su 250 × 124 mm i debljina 22,5 mm. Tipke su razmaknute 16 mm, najbliže što prekidači dopuštaju, zbog čega kućište jedva stane na podlogu pisača.</p>
+    <p>Struktura repozitorija: <code>cad/</code> sadrži model, <code>firmware/</code> Arduino skicu i zvučni engine, a <code>BOM.md</code>, <code>README.md</code> i <code>GLOSSARY.md</code> detalje (na engleskom).</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">PROJEKT-MIDI plan izrade, prosinac 2026. Hobi projekt i originalni dizajn koji samo izgledom podsjeća na OP-1.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// [need, part, what it does, amazon.de ASIN, amazon order, €, AliExpress item id or '' if Amazon is cheaper, AliExpress order, €]
+const buy=[
+ ['1','Raspberry Pi Pico 2 W','Mozak: USB MIDI, Bluetooth zvuk i synth','B0DNZKYGWP','1 pločica, bez pinova',14.38,'','',0],
+ ['29','MX linearni prekidači','25 tipki i 4 gumba','B0H6Q4XTZJ','50 prekidača',9.44,'1005008431132461','30 Outemu Linear Red',7.39],
+ ['29','Diode 1N4148','Sprječavaju lažne note u matrici tipki','B07YZ8G7TG','100 dioda',5.24,'1005002339916163','100 dioda',0.96],
+ ['8','FSR402 senzori sile','Mjere koliko jako je udaren svaki pad','B0HK8Q8MQN','3 pakiranja po 3',20.67,'1005009392826205','10 senzora',16.95],
+ ['8','Otpornici 10 kΩ','U paru s FSR-ovima','B0G8FG4GJ4','100 otpornika',6.68,'1005002489867848','100, odaberi 10K',0.62],
+ ['8','B10K potenciometri, M7 navoj, 6 mm narebrena osovina','Ispod kapica; isprintane kapice se natisnu','B07ZHZ7DYN','10 potenciometara s maticama',8.39,'1005006997612306','10, odaberi 10K Ohm',3.76],
+ ['1','Zvučnik 40 mm, 8 Ω, 2 W','Ugrađeni zvučnik','B0D59V1RZF','2 zvučnika',9.65,'1005010551714563','5 zvučnika',5.18],
+ ['1','MAX98357A pojačalo','Pogoni zvučnik s Pica','B0FQBPG32X','2 pločice',7.76,'1005005383121121','1 pločica',3.54],
+ ['1','CD74HC4067 16-kanalni mux','16 analognih ulaza s jednog pina','B07PPKRVGW','5 pločica',6.29,'1005012299591030','1 pločica',1.95],
+ ['1','KY-023 joystick','Pitch bend i modulacija','B077Z8QN3S','5 joysticka',8.39,'1005009009852719','1 joystick',0.51],
+ ['8','M2 i M3 samourezni vijci','Gornji na donji dio; nosač joysticka','B0CWSST7RH','set od 1080 komada',7.34,'','',0],
+ ['~10 m','Silikonska žica 26 AWG','Ožičenje','B0C9MB4DTY','6 boja × 6 m',11.55,'1005010394567962','odaberi 26 AWG, 6 × 3 m',4.75],
+ ['1','Eksperimentalna pločica','Nosi mux i otpornike','B08JCJ4QP7','komplet 5 × 7 cm',7.30,'1005010157178337','10 pločica, 5 × 7 cm',3.23],
+ ['1','LiPo ćelija, 3,7 V 1250 mAh, 50 × 34 × 6 mm','Ugrađena baterija (+ 4,90 € dostava)','B0D51MD3FN','EFASO 603450, sa zaštitom',13.55,'','Kupi na Amazonu: jeftine ćelije imaju loše recenzije',0],
+ ['1','TP4056 USB-C punjač, sa zaštitom','Puni bateriju preko USB-a Pica; prvo mu smanji struju punjenja','B0FQBRN394','6 pločica',6.29,'1005012104722935','1 pločica',0.95],
+ ['1','1N5817 Schottky dioda','Omogućuje bateriji i USB-u da dijele ulaz napajanja','B0C23Z1R4H','komplet dioda',8.91,'1005007807556976','100 raznih, odaberi 1N5817',1.02],
+ ['1','SS12D00G5 klizni prekidač, ručica 5 mm','Prekidač napajanja u desnoj stijenci','B0G2XMRF2K','400 prekidača',9.44,'1005008848888197','50, odaberi G5',0.69],
+];
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const total=buy.reduce((a,r)=>a+r[5],0);
+const mix=buy.reduce((a,r)=>a+(r[6]?r[8]:r[5]),0);
+document.getElementById('buyRows').innerHTML=buy.map(r=>`<tr><td class="q">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td><a href="https://www.amazon.de/dp/${esc(r[3])}">${esc(r[4])}</a></td><td class="n">${eur(r[5])}</td><td>${r[6]?`<a href="https://www.aliexpress.com/item/${esc(r[6])}.html">${esc(r[7])}</a>`:(r[7]||'Amazon je jeftiniji')}</td><td class="n">${r[6]?eur(r[8]):''}</td></tr>`).join('')+`<tr class="total"><td></td><td>Ukupno</td><td></td><td>samo amazon.de</td><td class="n">${eur(total)}</td><td>Najjeftinije od svakog</td><td class="n">${eur(mix)}</td></tr>`;
+const prints=[
+ ['1','Probni ispis','Isto kao gornji dio','Ravno. Printaj prvo, oko 15 minuta'],
+ ['1','Gornji dio','Svijetlosivi PLA ili PETG','Naopako, gornjom stranom na podlogu. Bez potpora'],
+ ['1','Donji dio','Svijetlosivi PLA ili PETG','Ravno, stupići prema gore'],
+ ['1','Ploča s padovima','Crni TPU 95A','Mreža dolje, padovi gore, sporo. Vanjski kolut'],
+ ['15','Bijela kapica tipke','Bijeli PLA','Gornjom stranom na podlogu, slojevi 0,12 mm'],
+ ['10','Crna kapica tipke','Crni PLA','Isto kao bijele tipke'],
+ ['4','Kapica gumba','Crni PLA','Gornjom stranom na podlogu'],
+ ['8','Kapica potenciometra','Nebeskoplavi, zeleni, bijeli, narančasti PLA, po 2','Gornjom stranom na podlogu; jedno punjenje AMS-a'],
+];
+// [need, spool, for, amazon.de ASIN, amazon order, €, AliExpress item id or '' if Amazon is cheaper, AliExpress order, €]
+const spools=[
+ ['320 g','PLA, svijetlosivi, mat','Gornji i donji dio','B09LM2QQZ2','GEEETECH Matte Light Grey, 1 kg',14.70,'','',0],
+ ['70 g','PLA, 8 malih koluta','Kapice tipki, gumba i potenciometara: bijela, crna, nebeskoplava, neon zelena, narančasta','B0DZHR8V9V','ELEGOO PLA+ 8 × 250 g',36.75,'','',0],
+ ['40 g','TPU 95A, crni','Ploča s padovima','B0BXNWK6NS','SUNLU crni, 1 kg',21.00,'1005006860861474','250 g, odaberi Black',14.54],
+];
+const sAll=spools.reduce((a,r)=>a+r[5],0),sMix=spools.reduce((a,r)=>a+(r[6]?r[8]:r[5]),0);
+document.getElementById('spoolRows').innerHTML=spools.map(r=>`<tr><td class="q">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td><a href="https://www.amazon.de/dp/${esc(r[3])}">${esc(r[4])}</a></td><td class="n">${eur(r[5])}</td><td>${r[6]?`<a href="https://www.aliexpress.com/item/${esc(r[6])}.html">${esc(r[7])}</a>`:'Amazon je jeftiniji'}</td><td class="n">${r[6]?eur(r[8]):''}</td></tr>`).join('')+`<tr class="total"><td></td><td>Ukupno</td><td></td><td>samo amazon.de</td><td class="n">${eur(sAll)}</td><td>Najjeftinije od svakog</td><td class="n">${eur(sMix)}</td></tr>`;
+document.getElementById('printRows').innerHTML=prints.map(r=>`<tr><td class="q">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+const pins=[['GP0–GP4','Redovi matrice prekidača'],['GP5–GP10','Stupci matrice prekidača'],['GP12–GP15','Odabir kanala muxa'],['GP26','Signal muxa (padovi, potenciometri)'],['GP27, GP28','Joystick X, Y'],['GP16–GP18','Zvuk za pojačalo (i opcionalni linijski izlaz)'],['GP19','Utišavanje pojačala'],['VSYS','Napajanje pojačala; ulaz baterije preko diode'],['VBUS (5 V)','Ulaz punjača baterije'],['3V3, GND','Napajanje potenciometara, padova, muxa, joysticka']];
+document.getElementById('pinRows').innerHTML=pins.map(r=>`<tr><td class="q"><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
+
+// Top view, drawn from the CAD parameters (mm). CAD y runs from the front edge backwards.
+const s=document.getElementById('layout');
+const blacks=[0,1,3,4,5,7,8,10,11,12];
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const D=124,top=56,bot=34,k=Math.min((W-4)/250,(H-top-bot)/D);
+  const ox=(W-250*k)/2,oy=top+((H-top-bot)-D*k)/2;
+  const X=x=>ox+x*k,Y=y=>oy+(D-y)*k;
+  const rect=(cx,cy,w,h,f,r=1)=>`<rect x="${X(cx-w/2)}" y="${Y(cy+h/2)}" width="${w*k}" height="${h*k}" rx="${r*k}" fill="${f}"/>`;
+  const dot=(x,y,r,f)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${r*k}" fill="${f}"/>`;
+  const grey='#c9ccd1',edge='#a3a8b0',dark='#2b2d31',knobs=['#2f6fd6','#2fa84f','#f0f0f0','#f26b2a'];
+  let g=`<rect x="${X(0)+6}" y="${Y(D)+8}" width="${250*k}" height="${D*k}" rx="${6*k}" fill="var(--rule)"/>`;
+  g+=`<rect x="${X(0)}" y="${Y(D)}" width="${250*k}" height="${D*k}" rx="${6*k}" fill="${grey}" stroke="${edge}" stroke-width="${Math.max(1,1.2*k)}"/>`;
+  for(let i=0;i<15;i++)g+=rect(13+16*i,18.5,15,22,'#f5f6f8',1);
+  for(const i of blacks)g+=rect(21+16*i,40.5,15,18,dark,1);
+  for(let i=0;i<4;i++)g+=rect(14+17*i,62,13,13,dark,1.5);
+  for(let i=0;i<8;i++)g+=rect(88+21*i,62,18,18,dark,2);
+  g+=dot(26,98,1,edge);for(const [r,n] of [[5.5,8],[11,14],[16.5,20]])for(let j=0;j<n;j++){const t=2*Math.PI*j/n;g+=dot(26+r*Math.cos(t),98+r*Math.sin(t),1,edge);}
+  g+=dot(63,98,13,edge)+dot(63,98,11,knobs[0]);
+  for(let i=0;i<8;i++){const x=88+21*i;g+=dot(x,98,9,knobs[i%4])+`<line x1="${X(x)}" y1="${Y(98)}" x2="${X(x)}" y2="${Y(105)}" stroke="${dark}" stroke-width="${Math.max(1.5,1*k)}" stroke-linecap="round"/>`;}
+  const narrow=k<1.3,lead=(x,y1,y2)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="var(--mute)" stroke-width="1"/>`;
+  const rA=top-10;
+  g+=lead(X(26),rA+6,Y(116))+lead(X(63),rA+6,Y(111))+lead(X(161),rA+6,Y(108));
+  g+=`<text x="${X(2)}" y="${rA}" text-anchor="start">Zvučnik</text>`;
+  g+=`<text x="${X(63)}" y="${rA}" text-anchor="middle">Joystick</text>`;
+  g+=`<text x="${X(161)}" y="${rA}" text-anchor="middle">8 potenciometara</text>`;
+  g+=`<text x="${X(125)}" y="${H-bot+24}" text-anchor="middle">${narrow?'4 gumba, 8 padova, 25 tipki':'4 gumba i 8 padova, zatim 25 tipki · 250 × 124 mm'}</text>`;
+  s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+</script>
+</body>
+</html>

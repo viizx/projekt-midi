@@ -93,6 +93,7 @@ code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px;ov
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}.stack td.wide{display:block;text-align:left}.stack td.wide::before{display:none}}
 .guide{margin-top:40px}.guide>p{color:var(--mute)}.guide details{border-top:1px solid var(--rule)}.guide details:last-child{border-bottom:1px solid var(--rule)}.guide summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;padding:14px 0;font:600 18px/1.2 "Space Grotesk",Inter,sans-serif}.guide summary::-webkit-details-marker{display:none}.guide summary::after{content:"+";margin-left:auto;color:var(--mute);font-size:24px;font-weight:400}.guide details[open] summary::after{content:"\2212"}.guide .n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--body);color:#fff;font-size:15px}.guide .body{padding:0 0 22px 42px}.guide .body p,.guide .body li{color:var(--mute)}.guide .body b{color:var(--ink)}.guide h4{font-size:16px;margin:18px 0 8px}.guide ul,.guide ol{max-width:68ch;padding-left:22px;margin:0 0 12px}.guide li{margin-bottom:6px}.guide .scroll{margin:0 0 14px}.guide pre{background:var(--panel);padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:13px;margin:0 0 14px}.guide img{display:block;width:min(100%,560px);height:auto;border-radius:10px;margin:0 0 14px}@media(max-width:600px){.guide .body{padding-left:0}}
+.lang{float:right;margin-top:6px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:4px 12px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -101,6 +102,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 <header class="band">
   <div class="wrap first">
     <div>
+      <a class="lang" href="hr.html" hreflang="hr" lang="hr">Hrvatski</a>
       <h1>PROJEKT-MIDI</h1>
       <p class="lede">A 3D-printed mini synth styled after the Teenage Engineering OP-1: a thin light-grey slab with a row of pads, a row of colourful knobs and no screen. It plays its own sounds through a built-in speaker or a Bluetooth speaker, and sends USB MIDI to a computer at the same time.</p>
       <div class="stats">
@@ -143,7 +145,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
   <div>
     <h2>Prove the electronics before printing anything</h2>
     <p>The riskiest part is Bluetooth audio from the Pico, so it is tested on a breadboard first. Everything after that is printing, soldering and tuning.</p>
-    <p>Later ideas, not built yet: playing the synth from a computer, an arpeggiator, saved sounds, key velocity and a battery.</p>
+    <p>Later ideas, not built yet: playing the synth from a computer, an arpeggiator, saved sounds, key velocity and a battery gauge.</p>
   </div>
   <ol class="steps">
     <li class="now"><h3>Prove the board <span class="tag">first</span></h3><p>Pico 2 W on a breadboard: play the Bluetooth example to a speaker, check the computer sees a MIDI device, and hear the built-in speaker through its amp.</p></li>
